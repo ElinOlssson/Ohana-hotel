@@ -1,4 +1,5 @@
 <?php
+
 declare(strict_types=1);
 
 require_once __DIR__ . '/connection.php';
@@ -17,7 +18,7 @@ $database->exec("
 
     CREATE TABLE IF NOT EXISTS features (
         id INTEGER PRIMARY KEY,
-        name VARCHAR(100) UNIQUE NOT NULL,
+        feature VARCHAR(100) UNIQUE NOT NULL,
         activity VARCHAR(100) NOT NULL,
         tier VARCHAR(100) NOT NULL,
         price INTEGER NOT NULL
@@ -41,4 +42,25 @@ $database->exec("
         FOREIGN KEY (booking_id) REFERENCES bookings(id),
         FOREIGN KEY (feature_id) REFERENCES features(id)
         );
+
+    INSERT OR IGNORE INTO rooms(type, price)
+    VALUES
+        ('budget', 2),
+        ('standard', 4), 
+        ('luxury', 6);
+
+    INSERT OR IGNORE INTO features(feature, activity, tier, price)
+    VALUES 
+        ('yahtzee', 'games', 'economy', 2),
+        ('ping pong table', 'games', 'basic', 4),
+        ('hawaiian welcome', 'hotel-specific', 'economy', 2),
+        ('dinner & hula show', 'hotel-specific', 'basic', 4),
+        ('guided island tour', 'hotel-specific', 'premium', 7),
+        ('private volcano experience', 'hotel-specific', 'superior', 9),
+        ('mp3 player', 'economy', 'media', 2),
+        ('tv', 'basic', 'media', 4),
+        ('pool', 'economy', 'water', 2),
+        ('scuba diving', 'basic', 'water', 4);
+
+ 
 ");
