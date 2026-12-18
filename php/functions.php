@@ -72,6 +72,7 @@ function availableRoomCountByDate(array $rooms, array $bookedRoomsByDate): array
 
 $availableRoomCountByDate = availableRoomCountByDate($rooms, $bookedRoomsByDate);
 
+//Kollar valt rums tillgänglighet per datum
 function getRoomAvailabilityByDate(int $roomId, array $bookedRoomsByDate): array
 {
     $roomAvailableByDate = [];

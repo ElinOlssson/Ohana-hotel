@@ -11,8 +11,25 @@
 </head>
 
 <body>
-    <?php require_once __DIR__ . '/php/header.php'; ?>
+        <header>
+        <nav>
+            <a>catergori</a>
+            <a>catergori</a>
+            <a>catergori</a>
+            <a>catergori</a>
+            <a>catergori</a>
+            <a>catergori</a>
+            <a>catergori</a>
+        </nav>
+        <div class="hero"></div>
+        <form action="bookingpage.php" method="GET">
+            <input type="date" name="arrival" min="2027-01-01" max="2027-01-30" required>
+            <input type="date" name="departure" min="2027-01-02" max="2027-01-31" required>
+            <button type="submit">Check availability</button>
+        </form>
+    </header>
     <main>
+
 
     </main>
 
