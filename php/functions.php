@@ -5,6 +5,7 @@ declare(strict_types=1);
 require __DIR__ . '/../database/connection.php';
 
 
+
 //Genererar kalenderns datum
 function getDates(): array
 {
@@ -45,6 +46,7 @@ function getBookedRoomsByDate(array $bookings, array $dates): array
 
 $bookedRoomsByDate = getBookedRoomsByDate($bookings, $dates);
 
+
 //Hämtar rum och priser
 function getRooms(PDO $database): array
 {
@@ -54,7 +56,6 @@ function getRooms(PDO $database): array
 }
 
 $rooms = getRooms($database);
-
 
 
 //Räknar hur många rum som är tillgängliga per datum
@@ -82,3 +83,36 @@ function getRoomAvailabilityByDate(int $roomId, array $bookedRoomsByDate): array
     }
     return $roomAvailableByDate;
 }
+
+//validerar datum formatet och att datumet 
+function validateCalenderDates(string $arrival, string $departure): bool
+{   $arrivalDate = date_create_from_format('Y-m-d', $arrival);
+    $departureDate = date_create_from_format('Y-m-d', $departure);
+    if($arrivalDate === false || $departureDate === false) {
+        return false;
+    }
+    $formattedArrival = date_format($arrivalDate, 'Y-m-d');
+    $formattedDeparture = date_format($departureDate, 'Y-m-d');
+
+    if($arrival !== $formattedArrival || $departure !== $formattedDeparture) {
+        return false;
+    }
+    if ($arrival >= $departure) {
+        return false;
+    }
+    if ($arrival < '2027-01-01') {
+        return false;
+    }
+    if ($departure > '2027-01-31') {
+        return false;
+    }
+    return true;
+}
+
+//Avslut på kalender funktioner
+
+
+//På
+
+
+//Påbörjar funktioner koppling centralbanken
