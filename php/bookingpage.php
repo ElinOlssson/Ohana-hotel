@@ -1,15 +1,16 @@
 <?php
-require __DIR__ . '/php/functions.php';
 
+require __DIR__ . '/functions.php';
 
+$validDates = false;
 
 if (isset($_GET['arrival'], $_GET['departure'])) {
-    $arrival = htmlspecialchars($_GET['arrival']);
-    $departure = htmlspecialchars($_GET['departure']);
-    if ($arrival < $departure) {
-        return true;
-    }
+    $arrival = ($_GET['arrival']);
+    $departure = ($_GET['departure']);
+    $validDates = validateCalenderDates($arrival, $departure);
 }
+
+var_dump($validDates);
 ?>
 
 <!DOCTYPE html>
