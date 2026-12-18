@@ -10,7 +10,6 @@ if (isset($_GET['arrival'], $_GET['departure'])) {
     $validDates = validateCalenderDates($arrival, $departure);
 }
 
-var_dump($validDates);
 ?>
 
 <!DOCTYPE html>
@@ -19,13 +18,14 @@ var_dump($validDates);
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Document</title>
+    <title>Booking dates</title>
+    <link rel="stylesheet" href="../css/booking.css">
 </head>
 
 <body>
     <header>
         <section class="hero">
-            <img class="image-hero" src="#" alt="herobild"></div>
+            <img class="image-hero" src="#" alt="herobild">
             <div class="hero-child">
                 <nav>
                     <a>catergori</a>
@@ -38,16 +38,17 @@ var_dump($validDates);
                 </nav>
 
                 <div class="calendar">
-                    <div class="calender-month"></div>
-                    <div class="calender-weekdays"></div>
-                    <?php foreach($dates as $date) :?>
+                    <div class="calendar-month"></div>
+                    <div class="calendar-weekdays"></div>
                     <div class="calendar-days">
-                        <?= $date ?>
+                        <?php foreach ($dates as $date) : ?>
+                            <div class="calendar-day">
+                                <?= $date ?>
+                            </div>
+                        <?php endforeach ?>
                     </div>
-                    <?php endforeach ?>
                 </div>
             </div>
-
         </section>
     </header>
 
