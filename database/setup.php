@@ -7,7 +7,7 @@ require_once __DIR__ . '/connection.php';
 $database->exec("
     CREATE TABLE IF NOT EXISTS rooms (
         id INTEGER PRIMARY KEY,
-        type VARCHAR(100) UNIQUE NOT NULL,
+        type TEXT UNIQUE NOT NULL,
         price INTEGER NOT NULL
         );
 
@@ -62,5 +62,14 @@ $database->exec("
         ('pool', 'economy', 'water', 2),
         ('scuba diving', 'basic', 'water', 4);
 
- 
+    INSERT OR IGNORE INTO users(username)
+    VALUES 
+        ('hannaOracle234'),
+        ('ladyBug455');
+
+    INSERT OR IGNORE INTO bookings(user_id, room_id, arrivalDate, departureDate, totalePrice)
+    VALUES
+        (1, 1, '2027-01-01', '2027-01-03', 4),
+        (2, 2, '2027-01-01', '2027-01-03', 8);   
 ");
+ 
