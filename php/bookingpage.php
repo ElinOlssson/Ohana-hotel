@@ -38,8 +38,13 @@ var_dump($validDates);
                 </nav>
 
                 <div class="calendar">
-
-
+                    <div class="calender-month"></div>
+                    <div class="calender-weekdays"></div>
+                    <?php foreach($dates as $date) :?>
+                    <div class="calendar-days">
+                        <?= $date ?>
+                    </div>
+                    <?php endforeach ?>
                 </div>
             </div>
 
