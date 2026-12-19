@@ -19,7 +19,7 @@
         </video>
         <div class="hero-child">
             <nav>
-                <a>catergori</a>
+                <a>Home</a>
                 <a>catergori</a>
                 <a>catergori</a>
                 <a>catergori</a>
@@ -29,8 +29,14 @@
             </nav>
         </div>
         <form class="calendar-index" action="/php/bookingpage.php" method="GET">
-            <input class="arrival" type="date" name="arrival" min="2027-01-01" max="2027-01-30" required>
-            <input class="departure" type="date" name="departure" min="2027-01-02" max="2027-01-31" required>
+            <label class="calendar-field">
+                <span>Check in</span>
+                <input class="arrival" type="date" name="arrival" min="2027-01-01" max="2027-01-30" required>
+            </label>
+            <label class="calendar-field">
+                <span>Check out</span>
+                <input class="departure" type="date" name="departure" min="2027-01-02" max="2027-01-31" required>
+            </label>
             <button type="submit">Check availability</button>
         </form>
     </header>

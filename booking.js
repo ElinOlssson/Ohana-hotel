@@ -25,3 +25,4 @@ const navigation = performance.getEntriesByType("navigation")[0];
 if (navigation.type === "reload" && window.location.search !== "") {
   window.location.replace(window.location.pathname);
 }
+
