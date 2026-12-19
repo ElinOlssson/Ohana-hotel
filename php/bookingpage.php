@@ -19,7 +19,7 @@ if (isset($_GET['arrival'], $_GET['departure'])) {
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Booking dates</title>
-    <link rel="stylesheet" href="../css/booking.css">
+    <link rel="stylesheet" href="../css/import.css">
 </head>
 
 <body>
@@ -38,12 +38,26 @@ if (isset($_GET['arrival'], $_GET['departure'])) {
                 </nav>
 
                 <div class="calendar">
-                    <div class="calendar-month"></div>
-                    <div class="calendar-weekdays"></div>
+                    <select name="room-select">
+                        <option value="all">All rooms</option>
+                        <option value="1">Budget</option>
+                        <option value="2">Standard</option>
+                        <option value="3">Luxury</option>
+                    </select>
+                    <div class="calendar-month">Jan 2027</div>
+                    <div class="calendar-weekdays">
+                        <h3>Mo</h3>
+                        <h3>Tue</h3>
+                        <h3>Wed</h3>
+                        <h3>Thu</h3>
+                        <h3>Fri</h3>
+                        <h3>Sa</h3>
+                        <h3>Su</h3>
+                    </div>
                     <div class="calendar-days">
                         <?php foreach ($dates as $date) : ?>
                             <div class="calendar-day">
-                                <?= $date ?>
+                                <?= date('j', strtotime($date))?>
                             </div>
                         <?php endforeach ?>
                     </div>
