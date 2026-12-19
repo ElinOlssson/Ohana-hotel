@@ -2,9 +2,13 @@ const arrival = document.querySelector(".arrival");
 const departure = document.querySelector(".departure");
 
 arrival.addEventListener("change", () => {
-  const arrivalDate = new Date(arrival.value);
-  arrivalDate.setUTCDate(arrivalDate.getUTCDate() + 1);
-  departure.min = arrivalDate.toISOString().slice(0, 10);
+  if (arrival.value === "") {
+    departure.min = "2027-01-02"; //om arrivalfältet är tomt/rensas nollställs departure tillbaka till 01.02
+    return;
+  }
+  const arrivalDate = new Date(arrival.value); //omvandlar datumet från sträng till dateformat
+  arrivalDate.setDate(arrivalDate.getDate() + 1); //setdate ändrar dagnummet innanför(), ämdrar arrivalDate till dagensdatum +1
+  departure.min = arrivalDate.toISOString().slice(0, 10); //sätter vilkor min så departure datumet inte kan vara mindre än arrivals datum +1
   if (arrival.value >= departure.value) {
     departure.value = "";
   }
