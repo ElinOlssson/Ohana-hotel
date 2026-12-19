@@ -117,29 +117,31 @@ if ($selectedRoom === 'all') {
                     <img src="" alt="icon_circle">
                 </div>
             </div>
-            <h4>Choose room</h4>
-            <div class="booking-process-rooms">
-                <?php foreach ($rooms as $room) : ?>
-                    <?php if ($selectedRoom !== 'all' && $selectedRoom != $room['id']) :
-                        continue;
-                    endif; ?>
-                    <?php $isRoomAvailable = false;
-                    if ($validDates) :
-                        $roomAvailabilityByDate = getRoomAvailabilityByDate($room['id'], $bookedRoomsByDate);
-                        $isRoomAvailable = isRoomAvailableForStay($roomAvailabilityByDate, $arrival, $departure);
-                    endif ?>
-                    <article class="room">
-                        <img src="<?= $room['image'] ?>" alt="<?= $room['type'] ?>">
-                        <div>
-                            <h3><?= $room['type'] ?></h3>
-                            <p><?= $room['description'] ?></p>
-                            <p class="room-price"><?= $room['price'] . ' coins' ?></p>
-                            <p class="room-status"><?= $isRoomAvailable ? 'Available' : 'Unavailable' ?></p>
-                            <button <?= $isRoomAvailable ? '' : 'disabled' ?>>Select room</button>
-                        </div>
-                    </article>
-                <?php endforeach; ?>
-            </div>
+            <?php if ($validDates) : ?>
+                <h4>Choose room</h4>
+                <div class="booking-process-rooms">
+                    <?php foreach ($rooms as $room) : ?>
+                        <?php if ($selectedRoom !== 'all' && $selectedRoom != $room['id']) :
+                            continue;
+                        endif; ?>
+                        <?php $isRoomAvailable = false;
+                        if ($validDates) :
+                            $roomAvailabilityByDate = getRoomAvailabilityByDate($room['id'], $bookedRoomsByDate);
+                            $isRoomAvailable = isRoomAvailableForStay($roomAvailabilityByDate, $arrival, $departure);
+                        endif ?>
+                        <article class="room">
+                            <img src="<?= $room['image'] ?>" alt="<?= $room['type'] ?>">
+                            <div>
+                                <h3><?= $room['type'] ?></h3>
+                                <p><?= $room['description'] ?></p>
+                                <p class="room-price"><?= $room['price'] . ' coins' ?></p>
+                                <p class="room-status"><?= $isRoomAvailable ? 'Available' : 'Unavailable' ?></p>
+                                <button <?= $isRoomAvailable ? '' : 'disabled' ?>>Select room</button>
+                            </div>
+                        </article>
+                    <?php endforeach; ?>
+                </div>
+            <?php endif; ?>
         </section>
     </main>
 </body>

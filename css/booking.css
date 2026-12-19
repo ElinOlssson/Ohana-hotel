@@ -1,31 +1,33 @@
 .calendar {
-    display: block;
-    position: relative;
-    width: 400px;
-    height: 300px;
-    background-color: var(--color-secondary);
+  display: block;
+  position: relative;
+  width: 400px;
+  background-color: var(--color-secondary);
 }
 
-.calendar-weekdays {
-    display: grid;
-    grid-template-columns: repeat(7, 1fr);
+
+.calendar-weekdays, .calendar-days {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  width: 100%;
+  text-align: center;
 }
 
 .calendar-days {
-    display: grid;
-    position: absolute;
-    width: 400px;
-    bottom: 20px;
-    grid-template-columns: repeat(7, 1fr);
+  bottom: 20px;
+}
+
+.calendar-day:first-child {
+    grid-column-start: 5;
 }
 
 .calendar-day.selectedDays {
-    background-color: #dce8da;
+  background-color: #dce8da;
 }
 
 .calendar-day {
-    display: block; 
-    width: 40px;
-    height: 40px;
-    background-color: var(--color-background);
+  display: block;
+  width: 40px;
+  height: 40px;
+  background-color: var(--color-background);
 }
