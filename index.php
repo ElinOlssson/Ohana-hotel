@@ -8,6 +8,8 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Document</title>
+    <link rel="stylesheet" href="../css/import.css">
+    <script src="/booking.js" defer></script>
 </head>
 
 <body>
@@ -23,8 +25,8 @@
         </nav>
         <div class="hero"></div>
         <form action="/php/bookingpage.php" method="GET">
-            <input type="date" name="arrival" min="2027-01-01" max="2027-01-30" required>
-            <input type="date" name="departure" min="2027-01-02" max="2027-01-31" required>
+            <input class="arrival" type="date" name="arrival" min="2027-01-01" max="2027-01-30" required>
+            <input class="departure" type="date" name="departure" min="2027-01-02" max="2027-01-31" required>
             <button type="submit">Check availability</button>
         </form>
     </header>
