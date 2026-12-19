@@ -19,6 +19,10 @@
     grid-template-columns: repeat(7, 1fr);
 }
 
+.calendar-day.selectedDays {
+    background-color: #dce8da;
+}
+
 .calendar-day {
     display: block; 
     width: 40px;

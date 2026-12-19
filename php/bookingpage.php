@@ -83,7 +83,7 @@ if ($selectedRoom === 'all') {
                     <div class="calendar-days">
                         <?php foreach ($dates as $date) : ?>
                             <?php $selectedDays = $validDates && $date >= $arrival && $date < $departure ?>
-                            <div class="calendar-day">
+                            <div class="calendar-day<?= $selectedDays ? 'selectedDays' : '' ?>">
                                 <?= date('j', strtotime($date)) ?>
                                 <?php if ($selectedRoom === 'all') : ?>
                                     <div class="showAvailableRooms">
