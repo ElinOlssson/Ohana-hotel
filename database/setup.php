@@ -8,7 +8,9 @@ $database->exec("
     CREATE TABLE IF NOT EXISTS rooms (
         id INTEGER PRIMARY KEY,
         type TEXT UNIQUE NOT NULL,
-        price INTEGER NOT NULL
+        price INTEGER NOT NULL,
+        image TEXT,
+        description TEXT
         );
 
     CREATE TABLE IF NOT EXISTS users (
@@ -43,12 +45,12 @@ $database->exec("
         FOREIGN KEY (feature_id) REFERENCES features(id)
         );
 
-    INSERT OR IGNORE INTO rooms(type, price)
+        INSERT OR IGNORE INTO rooms(type, price, image, description)
     VALUES
-        ('budget', 2),
-        ('standard', 4), 
-        ('luxury', 6);
-
+        ('budget', 2, '/images/budget.png', 'Discover the charm of island living in our cozy Budget Room. Warm wooden furnishings, natural materials and traditional Hawaiian details create a welcoming atmosphere. Surrounded by lush tropical greenery, it offers a peaceful and comfortable retreat for your island adventure.'),
+        ('standard', 4, '/images/standard.png', 'Wake up to beautiful ocean views in our inviting Standard Room. Inspired by the Hawaiian coastline, the room combines elegant blue accents with natural materials and tropical details. Enjoy a relaxing moment on your private balcony overlooking the ocean and swaying palm trees.'), 
+        ('luxury', 6, '/images/luxuryroom.png', 'Experience the ultimate island escape in our spacious Luxury Room. Enjoy elegant Hawaiian-inspired interiors, a comfortable lounge area and a large private terrace with breathtaking ocean views. Relax on your sun lounger, surrounded by tropical greenery, and embrace the peaceful spirit of Hawaii.');
+        
     INSERT OR IGNORE INTO features(feature, activity, tier, price)
     VALUES 
         ('yahtzee', 'games', 'economy', 2),
@@ -71,5 +73,5 @@ $database->exec("
     VALUES
         (1, 1, '2027-01-01', '2027-01-03', 4),
         (2, 2, '2027-01-01', '2027-01-03', 8);   
+
 ");
- 
