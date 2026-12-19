@@ -13,18 +13,22 @@
 </head>
 
 <body>
-    <header>
-        <nav>
-            <a>catergori</a>
-            <a>catergori</a>
-            <a>catergori</a>
-            <a>catergori</a>
-            <a>catergori</a>
-            <a>catergori</a>
-            <a>catergori</a>
-        </nav>
-        <div class="hero"></div>
-        <form action="/php/bookingpage.php" method="GET">
+    <header class="hero">
+        <video class="hero-video" autoplay muted loop playsinline>
+            <source src="video/myohanavideo.mp4" type="video/mp4">
+        </video>
+        <div class="hero-child">
+            <nav>
+                <a>catergori</a>
+                <a>catergori</a>
+                <a>catergori</a>
+                <a>catergori</a>
+                <a>catergori</a>
+                <a>catergori</a>
+                <a>catergori</a>
+            </nav>
+        </div>
+        <form class="calendar-index" action="/php/bookingpage.php" method="GET">
             <input class="arrival" type="date" name="arrival" min="2027-01-01" max="2027-01-30" required>
             <input class="departure" type="date" name="departure" min="2027-01-02" max="2027-01-31" required>
             <button type="submit">Check availability</button>

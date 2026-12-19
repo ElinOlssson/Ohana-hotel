@@ -1,0 +1,29 @@
+.hero {
+  position: relative;
+}
+.hero-video {
+  width: 100%;
+  height: 100vh;
+  object-fit: cover;
+  object-position: center bottom;
+}
+.hero-child {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+}
+
+.hero-child nav {
+  display: flex;
+  justify-content: space-between;
+  padding: 10px 20px;
+  color: var(--color-text-light);
+  font-size: 24px;
+}
+
+.calendar-index {
+  display: block;
+  position: absolute;
+  top: 50%;
+  left: 40%;
+}
