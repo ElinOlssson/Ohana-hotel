@@ -20,6 +20,7 @@ if (isset($_GET['arrival'], $_GET['departure'])) {
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Booking dates</title>
     <link rel="stylesheet" href="../css/import.css">
+    <script src="/booking.js" defer></script>
 </head>
 
 <body>
@@ -39,8 +40,8 @@ if (isset($_GET['arrival'], $_GET['departure'])) {
 
                 <div class="calendar">
                     <form action="/php/bookingpage.php" method="GET">
-                        <input type="date" name="arrival" min="2027-01-01" max="2027-01-30" required>
-                        <input type="date" name="departure" min="2027-01-02" max="2027-01-31" required>
+                        <input  class="arrival" type="date" value= <?= $validDates ? htmlspecialchars($arrival) : '' ?> name="arrival" min="2027-01-01" max="2027-01-30" required>
+                        <input  class="departure" type="date" value= <?= $validDates ? htmlspecialchars($departure) : '' ?> name="departure" min="2027-01-02" max="2027-01-31" required>
                         <button type="submit">Check availability</button>
                     </form>
                     <select name="room-select">
