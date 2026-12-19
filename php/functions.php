@@ -86,15 +86,16 @@ function getRoomAvailabilityByDate(int $roomId, array $bookedRoomsByDate): array
 
 //validerar datum formatet och att datumet 
 function validateCalenderDates(string $arrival, string $departure): bool
-{   $arrivalDate = date_create_from_format('Y-m-d', $arrival);
+{
+    $arrivalDate = date_create_from_format('Y-m-d', $arrival);
     $departureDate = date_create_from_format('Y-m-d', $departure);
-    if($arrivalDate === false || $departureDate === false) {
+    if ($arrivalDate === false || $departureDate === false) {
         return false;
     }
     $formattedArrival = date_format($arrivalDate, 'Y-m-d');
     $formattedDeparture = date_format($departureDate, 'Y-m-d');
 
-    if($arrival !== $formattedArrival || $departure !== $formattedDeparture) {
+    if ($arrival !== $formattedArrival || $departure !== $formattedDeparture) {
         return false;
     }
     if ($arrival >= $departure) {
@@ -105,6 +106,16 @@ function validateCalenderDates(string $arrival, string $departure): bool
     }
     if ($departure > '2027-01-31') {
         return false;
+    }
+    return true;
+}
+
+function isRoomAvailableForStay(array $roomAvailableByDate, string $arrival, string $departure): bool
+{
+    foreach ($roomAvailableByDate as $date => $isAvailable) {
+        if ($date >= $arrival && $date < $departure && $isAvailable === false) {
+            return false;
+        }
     }
     return true;
 }

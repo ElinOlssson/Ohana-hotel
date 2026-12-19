@@ -29,6 +29,13 @@ if ($selectedRoom === 'all') {
 }
 
 
+
+$roomAvailabilityByDate = getRoomAvailabilityByDate(1, $bookedRoomsByDate);
+
+$isRoomAvailable = isRoomAvailableForStay($roomAvailabilityByDate, $arrival, $departure);
+
+var_dump($isRoomAvailable);
+
 ?>
 
 
@@ -98,6 +105,12 @@ if ($selectedRoom === 'all') {
                     </div>
                 </div>
             </div>
+        </section>
+        <section class="booking-process">
+            <div class="booking-process_stages">
+                
+            </div>
+            <div class="booking-process_choose-room"></div>
         </section>
     </header>
 
