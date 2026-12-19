@@ -11,14 +11,23 @@ if (isset($_GET['arrival'], $_GET['departure'])) {
 }
 
 $selectedRoom = 'all';
+$calendarAvailability = [];
 
 if (isset($_GET['room-select'])) {
-    $selectedRoom = $_GET['room-select'];
+    $selectedRoom = htmlspecialchars($_GET['room-select']);
 }
 
-var_dump($selectedRoom);
-
+if ($selectedRoom === 'all') {
+    $calendarAvailability = availableRoomCountByDate($rooms, $bookedRoomsByDate);
+} elseif ($selectedRoom === '1') {
+    $calendarAvailability = getRoomAvailabilityByDate(1, $bookedRoomsByDate);
+} elseif ($selectedRoom === '2') {
+    $calendarAvailability = getRoomAvailabilityByDate(2, $bookedRoomsByDate);
+} elseif ($selectedRoom === '3') {
+    $calendarAvailability = getRoomAvailabilityByDate(3, $bookedRoomsByDate);
+}
 ?>
+
 
 <!DOCTYPE html>
 <html lang="en">
@@ -50,13 +59,13 @@ var_dump($selectedRoom);
                     <form action="/php/bookingpage.php" method="GET">
                         <input class="arrival" type="date" value=<?= $validDates ? htmlspecialchars($arrival) : '' ?> name="arrival" min="2027-01-01" max="2027-01-30" required>
                         <input class="departure" type="date" value=<?= $validDates ? htmlspecialchars($departure) : '' ?> name="departure" min="2027-01-02" max="2027-01-31" required>
-                        <button type="submit">Check availability</button>
                         <select name="room-select">
                             <option value="all">All rooms</option>
-                            <option value="1">Budget</option>
-                            <option value="2">Standard</option>
-                            <option value="3">Luxury</option>
+                            <option value="1" <?= $selectedRoom === '1' ? 'selected' : "" ?>>Budget</option>
+                            <option value="2" <?= $selectedRoom === '2' ? 'selected' : "" ?>>Standard</option>
+                            <option value="3" <?= $selectedRoom === '3' ? 'selected' : "" ?>>Luxury</option>
                         </select>
+                        <button type="submit">Check availability</button>
                     </form>
                     <div class="calendar-month">Jan 2027</div>
                     <div class="calendar-weekdays">
@@ -72,6 +81,13 @@ var_dump($selectedRoom);
                         <?php foreach ($dates as $date) : ?>
                             <div class="calendar-day">
                                 <?= date('j', strtotime($date)) ?>
+                                <?php if ($selectedRoom === 'all') : ?>
+                                    <div class="showAvailableRooms">
+                                        <?= $calendarAvailability[$date] . "/" . count($rooms) ?>
+                                    </div>
+                                <?php else: ?>
+                                    <div><?= $calendarAvailability[$date] ? 'Available' : 'Booked' ?></div>
+                                <?php endif ?>
                             </div>
                         <?php endforeach ?>
                     </div>
