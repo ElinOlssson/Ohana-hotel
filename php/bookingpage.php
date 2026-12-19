@@ -38,6 +38,11 @@ if (isset($_GET['arrival'], $_GET['departure'])) {
                 </nav>
 
                 <div class="calendar">
+                    <form action="/php/bookingpage.php" method="GET">
+                        <input type="date" name="arrival" min="2027-01-01" max="2027-01-30" required>
+                        <input type="date" name="departure" min="2027-01-02" max="2027-01-31" required>
+                        <button type="submit">Check availability</button>
+                    </form>
                     <select name="room-select">
                         <option value="all">All rooms</option>
                         <option value="1">Budget</option>
@@ -57,7 +62,7 @@ if (isset($_GET['arrival'], $_GET['departure'])) {
                     <div class="calendar-days">
                         <?php foreach ($dates as $date) : ?>
                             <div class="calendar-day">
-                                <?= date('j', strtotime($date))?>
+                                <?= date('j', strtotime($date)) ?>
                             </div>
                         <?php endforeach ?>
                     </div>
