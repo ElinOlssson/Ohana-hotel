@@ -20,11 +20,10 @@ departure.addEventListener("change", () => {
   }
 });
 
-
 const navigation = performance.getEntriesByType("navigation")[0];
 
-if(navigation.type === "reload") {
-    arrival.value = "";
-    departure.value = "";
-    departure.min = '2027-01-02';
+if (navigation.type === "reload") {
+  arrival.value = "";
+  departure.value = "";
+  departure.min = "2027-01-02";
 }

@@ -10,6 +10,14 @@ if (isset($_GET['arrival'], $_GET['departure'])) {
     $validDates = validateCalenderDates($arrival, $departure);
 }
 
+$selectedRoom = 'all';
+
+if (isset($_GET['room-select'])) {
+    $selectedRoom = $_GET['room-select'];
+}
+
+var_dump($selectedRoom);
+
 ?>
 
 <!DOCTYPE html>
@@ -40,16 +48,16 @@ if (isset($_GET['arrival'], $_GET['departure'])) {
 
                 <div class="calendar">
                     <form action="/php/bookingpage.php" method="GET">
-                        <input  class="arrival" type="date" value= <?= $validDates ? htmlspecialchars($arrival) : '' ?> name="arrival" min="2027-01-01" max="2027-01-30" required>
-                        <input  class="departure" type="date" value= <?= $validDates ? htmlspecialchars($departure) : '' ?> name="departure" min="2027-01-02" max="2027-01-31" required>
+                        <input class="arrival" type="date" value=<?= $validDates ? htmlspecialchars($arrival) : '' ?> name="arrival" min="2027-01-01" max="2027-01-30" required>
+                        <input class="departure" type="date" value=<?= $validDates ? htmlspecialchars($departure) : '' ?> name="departure" min="2027-01-02" max="2027-01-31" required>
                         <button type="submit">Check availability</button>
+                        <select name="room-select">
+                            <option value="all">All rooms</option>
+                            <option value="1">Budget</option>
+                            <option value="2">Standard</option>
+                            <option value="3">Luxury</option>
+                        </select>
                     </form>
-                    <select name="room-select">
-                        <option value="all">All rooms</option>
-                        <option value="1">Budget</option>
-                        <option value="2">Standard</option>
-                        <option value="3">Luxury</option>
-                    </select>
                     <div class="calendar-month">Jan 2027</div>
                     <div class="calendar-weekdays">
                         <h3>Mo</h3>
