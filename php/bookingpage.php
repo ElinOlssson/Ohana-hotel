@@ -11,10 +11,11 @@ if (isset($_GET['arrival'], $_GET['departure'])) {
 }
 
 $selectedRoom = 'all';
+$allowedRooms = ['all', '1', '2', '3'];
 $calendarAvailability = [];
 
-if (isset($_GET['room-select'])) {
-    $selectedRoom = htmlspecialchars($_GET['room-select']);
+if (isset($_GET['room-select']) && in_array($_GET['room-select'], $allowedRooms, true)) {
+    $selectedRoom = $_GET['room-select'];
 }
 
 if ($selectedRoom === 'all') {
@@ -59,8 +60,8 @@ if ($selectedRoom === 'all') {
 
                 <div class="calendar">
                     <form action="/php/bookingpage.php" method="GET">
-                        <input class="arrival" type="date" value=<?= $validDates ? htmlspecialchars($arrival) : '' ?> name="arrival" min="2027-01-01" max="2027-01-30" required>
-                        <input class="departure" type="date" value=<?= $validDates ? htmlspecialchars($departure) : '' ?> name="departure" min="2027-01-02" max="2027-01-31" required>
+                        <input class="arrival" type="date" value="<?= $validDates ? htmlspecialchars($arrival) : '' ?>" name="arrival" min="2027-01-01" max="2027-01-30" required>
+                        <input class="departure" type="date" value="<?= $validDates ? htmlspecialchars($departure) : '' ?>" name="departure" min="2027-01-02" max="2027-01-31" required>
                         <select name="room-select">
                             <option value="all">All rooms</option>
                             <option value="1" <?= $selectedRoom === '1' ? 'selected' : "" ?>>Budget</option>
@@ -81,6 +82,7 @@ if ($selectedRoom === 'all') {
                     </div>
                     <div class="calendar-days">
                         <?php foreach ($dates as $date) : ?>
+                            <?php $selectedDays = $validDates && $date >= $arrival && $date < $departure ?>
                             <div class="calendar-day">
                                 <?= date('j', strtotime($date)) ?>
                                 <?php if ($selectedRoom === 'all') : ?>
@@ -88,7 +90,7 @@ if ($selectedRoom === 'all') {
                                         <?= $calendarAvailability[$date] . "/" . count($rooms) ?>
                                     </div>
                                 <?php else: ?>
-                                    <img src="images/icons/<?= $calendarAvailability[$date] ? 'check.svg' : 'x.svg' ?>"
+                                    <img src="../images/icons/<?= $calendarAvailability[$date] ? 'check.svg' : 'x.svg' ?>"
                                         alt="<?= $calendarAvailability[$date] ? 'Available' : 'Booked' ?>">
                                 <?php endif ?>
                             </div>
@@ -103,3 +105,5 @@ if ($selectedRoom === 'all') {
 
     </main>
 </body>
+
+</html>
