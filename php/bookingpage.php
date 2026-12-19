@@ -26,6 +26,8 @@ if ($selectedRoom === 'all') {
 } elseif ($selectedRoom === '3') {
     $calendarAvailability = getRoomAvailabilityByDate(3, $bookedRoomsByDate);
 }
+
+
 ?>
 
 
@@ -86,7 +88,8 @@ if ($selectedRoom === 'all') {
                                         <?= $calendarAvailability[$date] . "/" . count($rooms) ?>
                                     </div>
                                 <?php else: ?>
-                                    <div><?= $calendarAvailability[$date] ? 'Available' : 'Booked' ?></div>
+                                    <img src="images/icons/<?= $calendarAvailability[$date] ? 'check.svg' : 'x.svg' ?>"
+                                        alt="<?= $calendarAvailability[$date] ? 'Available' : 'Booked' ?>">
                                 <?php endif ?>
                             </div>
                         <?php endforeach ?>
