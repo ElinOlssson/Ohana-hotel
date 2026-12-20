@@ -1,14 +1,30 @@
-<header class="hero">
-    <video class="hero-video" autoplay muted loop playsinline>
-        <source src="video/myohanavideo.mp4" type="video/mp4">
-    </video>
-    <div class="hero-child">
-        <nav>
-            <a>Home</a>
-            <a>catergori</a>
-            <a>catergori</a>
-            <a>catergori</a>
-            <a>catergori</a>
-            <a>catergori</a>
-            <a>catergori</a>
-        </nav>
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link rel="stylesheet" href="../css/import.css">
+    <script src="/booking.js" defer></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&display=swap" rel="stylesheet">
+</head>
+
+<body>
+    <header class="hero">
+        <video class="hero-video" autoplay muted loop playsinline>
+            <source src="video/myohanavideo.mp4" type="video/mp4">
+        </video>
+        <div class="hero-child">
+            <section class="hero-hotelname-section">
+                <img src="/images/icons/ohana-logo-2.png" alt="hotel logo">
+            </section>
+            <nav>
+                <a>Home</a>
+                <a>About</a>
+                <a>Features</a>
+                <a>Book your stay</a>
+                <a>Contact</a>
+            </nav>
