@@ -13,32 +13,19 @@
 </head>
 
 <body>
-    <header class="hero">
-        <video class="hero-video" autoplay muted loop playsinline>
-            <source src="video/myohanavideo.mp4" type="video/mp4">
-        </video>
-        <div class="hero-child">
-            <nav>
-                <a>Home</a>
-                <a>catergori</a>
-                <a>catergori</a>
-                <a>catergori</a>
-                <a>catergori</a>
-                <a>catergori</a>
-                <a>catergori</a>
-            </nav>
-        </div>
-        <form class="calendar-index" action="/php/bookingpage.php" method="GET">
-            <label class="calendar-field">
-                <span>Check in</span>
-                <input class="arrival" type="date" name="arrival" min="2027-01-01" max="2027-01-30" required>
-            </label>
-            <label class="calendar-field">
-                <span>Check out</span>
-                <input class="departure" type="date" name="departure" min="2027-01-02" max="2027-01-31" required>
-            </label>
-            <button type="submit">Check availability</button>
-        </form>
+    <?php require_once __DIR__ . '/php/header.php' ?>
+    <form class="calendar-index" action="/php/bookingpage.php" method="GET">
+        <label class="calendar-field">
+            <span>Check in</span>
+            <input class="arrival" type="date" name="arrival" min="2027-01-01" max="2027-01-30" required>
+        </label>
+        <label class="calendar-field">
+            <span>Check out</span>
+            <input class="departure" type="date" name="departure" min="2027-01-02" max="2027-01-31" required>
+        </label>
+        <button type="submit">Check availability</button>
+    </form>
+    </div>
     </header>
     <main>
         <section class="feature-section">
