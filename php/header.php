@@ -14,17 +14,19 @@
 
 <body>
     <header class="hero">
-        <video class="hero-video" autoplay muted loop playsinline>
-            <source src="video/myohanavideo.mp4" type="video/mp4">
-        </video>
-        <div class="hero-child">
-            <section class="hero-hotelname-section">
-                <img src="/images/icons/ohana-logo-2.png" alt="hotel logo">
-            </section>
-            <nav>
-                <a>Home</a>
-                <a>About</a>
-                <a>Features</a>
-                <a>Book your stay</a>
-                <a>Contact</a>
-            </nav>
+        <section class="hero-hotelname-section">
+            <img src="/images/icons/ohana-logo-2.png" alt="hotel logo">
+        </section>
+        <div class="hero-video-container">
+            <video class="hero-video" autoplay muted loop playsinline>
+                <source src="video/myohanavideo.mp4" type="video/mp4">
+            </video>
+            <div class="hero-child">
+                <nav>
+                    <a>Home</a>
+                    <a>About</a>
+                    <a>Features</a>
+                    <a>Book your stay</a>
+                    <a>Contact</a>
+                </nav>
+            </div>
