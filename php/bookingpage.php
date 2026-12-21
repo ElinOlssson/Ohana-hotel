@@ -45,7 +45,7 @@ require_once __DIR__ . '/header.php'
 <main>
     <section class="booking-layout">
         <div class="calendar">
-            <form class="calendar-form calendar-booking" action="/php/bookingpage.php" method="GET">
+            <form class="calendar-booking" action="/php/bookingpage.php" method="GET">
                 <label class="calendar-field">
                     <span>Check in</span>
                     <input class="arrival" type="date" value="<?= $validDates ? htmlspecialchars($arrival) : '' ?>" name="arrival" min="2027-01-01" max="2027-01-30" required>
