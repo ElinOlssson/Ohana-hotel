@@ -30,7 +30,12 @@ if ($selectedRoom === 'all') {
 
 ?>
 
-<?php require_once __DIR__ . '/header.php' ?>
+<?php 
+$heroVideo = '/video/bookingvid.mp4';
+$heroClass = 'hero-booking';
+require_once __DIR__ . '/header.php' ?>
+
+<h1 class="booking-hero-title">Book your stay</h1>
 
 <div class="calendar">
     <form class="calendar-index" action="/php/bookingpage.php" method="GET">
