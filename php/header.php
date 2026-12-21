@@ -17,12 +17,11 @@
     <header class="hero">
         <section class="hero-hotelname-section">
             <img class="leef" src="/images/logo/leef.png" alt="hotel logo">
-            <img  class="text" src="/images/logo/ohana-logo-text.png" alt="hotel text">
+            <img class="text" src="/images/logo/ohana-logo-text.png" alt="hotel text">
         </section>
+
+
         <div class="hero-video-container">
-            <video class="hero-video" autoplay muted loop playsinline>
-                <source src="<?= htmlspecialchars($heroVideo) ?>" type="video/mp4">
-            </video>
             <div class="hero-child">
                 <nav>
                     <a href="/index.php">Home</a>

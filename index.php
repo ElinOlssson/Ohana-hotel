@@ -1,14 +1,9 @@
 <?php
-?>
-
-
-<?php 
-
-$heroVideo = '/video/myohanavideo.mp4';
-$heroClass = 'hero-index';
-
 require_once __DIR__ . '/php/header.php' ?>
 
+<video class="hero-video-index" autoplay muted loop playsinline>
+    <source src="/video/myohanavideo.mp4" type="video/mp4">
+</video>
 
 <h1 class="index-hero-title">Your island escape awaits</h1>
 
