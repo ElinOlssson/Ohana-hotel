@@ -10,6 +10,7 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500&display=swap" rel="stylesheet">
 </head>
 
 <body>
@@ -24,10 +25,10 @@
             </video>
             <div class="hero-child">
                 <nav>
-                    <a>Home</a>
+                    <a href="/index.php">Home</a>
                     <a>About</a>
                     <a>Features</a>
-                    <a>Book your stay</a>
+                    <a href="/php/bookingpage.php">Book your stay</a>
                     <a>Contact</a>
                 </nav>
             </div>
