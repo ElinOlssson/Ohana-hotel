@@ -13,6 +13,12 @@ if (isset($_GET['arrival'], $_GET['departure'])) {
 }
 
 if ($validDates) {
+    if (
+        ($_SESSION['booking']['arrival'] ?? null) !== $arrival ||
+        ($_SESSION['booking']['departure'] ?? null) !== $departure
+    ) {
+        unset($_SESSION['booking']['room_id']);
+    }
     $_SESSION['booking']['arrival'] = $arrival;
     $_SESSION['booking']['departure'] = $departure;
 }
@@ -142,8 +148,8 @@ require_once __DIR__ . '/header.php'
                         <article class="room">
                             <img src="<?= $room['image'] ?>" alt="<?= $room['type'] ?>">
                             <div>
-                                <h3><?= $room['type'] ?></h3>
-                                <p><?= $room['description'] ?></p>
+                                <h3><?= htmlspecialchars($room['type'] )?></h3>
+                                <p><?= htmlspecialchars($room['description']) ?></p>
                                 <p class="room-price"><?= $room['price'] . ' coins' ?></p>
                                 <p class="room-status"><?= $isRoomAvailable ? 'Available' : 'Unavailable' ?></p>
                                 <form action="bookingpage.php" method="post">
