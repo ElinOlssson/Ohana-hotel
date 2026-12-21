@@ -12,6 +12,23 @@ if (isset($_GET['arrival'], $_GET['departure'])) {
     $validDates = validateCalenderDates($arrival, $departure);
 }
 
+if ($validDates) {
+    $_SESSION['booking']['arrival'] = $arrival;
+    $_SESSION['booking']['departure'] = $departure;
+}
+
+if (isset($_POST['room_id'], $_SESSION['booking']['arrival'], $_SESSION['booking']['departure']) && in_array($_POST['room_id'], ['1', '2', '3'], true) && validateCalenderDates($_SESSION['booking']['arrival'], $_SESSION['booking']['departure'])) {
+    $availability = getRoomAvailabilityByDate($_POST['room_id'], $bookedRoomsByDate);
+    $isRoomAvailable = isRoomAvailableForStay($availability, $_SESSION['booking']['arrival'], $_SESSION['booking']['departure']);
+    if ($isRoomAvailable) {
+        $_SESSION['booking']['room_id'] = $_POST['room_id'];
+    }
+}
+
+echo '<pre>';
+var_dump($_SESSION);
+echo '</pre>';
+
 $selectedRoom = 'all';
 $allowedRooms = ['all', '1', '2', '3'];
 $calendarAvailability = [];
