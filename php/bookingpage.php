@@ -1,5 +1,7 @@
 <?php
 
+session_start();
+
 require __DIR__ . '/functions.php';
 
 $validDates = false;
@@ -30,99 +32,113 @@ if ($selectedRoom === 'all') {
 
 ?>
 
-<?php require_once __DIR__ . '/header.php' ?>
+<?php
+require_once __DIR__ . '/header.php'
+?>
 
-<div class="calendar">
-    <form class="calendar-index" action="/php/bookingpage.php" method="GET">
-        <label class="calendar-field">
-            <span>Check in</span>
-            <input class="arrival" type="date" value="<?= $validDates ? htmlspecialchars($arrival) : '' ?>" name="arrival" min="2027-01-01" max="2027-01-30" required>
-        </label>
+<video class="hero-video-booking" autoplay muted loop playsinline>
+    <source src="/video/bookingvid.mp4" type="video/mp4">
+</video>
 
-        <label class="calendar-field">
-            <span>Check out</span>
-            <input class="departure" type="date" value="<?= $validDates ? htmlspecialchars($departure) : '' ?>" name="departure" min="2027-01-02" max="2027-01-31" required>
-        </label>
-        <select name="room-select">
-            <option value="all">All rooms</option>
-            <option value="1" <?= $selectedRoom === '1' ? 'selected' : "" ?>>Budget</option>
-            <option value="2" <?= $selectedRoom === '2' ? 'selected' : "" ?>>Standard</option>
-            <option value="3" <?= $selectedRoom === '3' ? 'selected' : "" ?>>Luxury</option>
-        </select>
-        <button type="submit">Check availability</button>
-    </form>
-    <div class="calendar-month">
-        <div class="calendar-weekdays">
-            <h3>Mo</h3>
-            <h3>Tue</h3>
-            <h3>Wed</h3>
-            <h3>Thu</h3>
-            <h3>Fri</h3>
-            <h3>Sa</h3>
-            <h3>Su</h3>
-        </div>
-        <div class="calendar-days">
-            <?php foreach ($dates as $date) : ?>
-                <?php $selectedDays = $validDates && $date >= $arrival && $date < $departure ?>
-                <div class="calendar-day<?= $selectedDays ? ' selectedDays' : '' ?>">
-                    <?= date('j', strtotime($date)) ?>
-                    <?php if ($selectedRoom === 'all') : ?>
-                        <div class="showAvailableRooms">
-                            <?= $calendarAvailability[$date] . "/" . count($rooms) ?>
-                        </div>
-                    <?php else: ?>
-                        <img src="../images/icons/<?= $calendarAvailability[$date] ? 'check.svg' : 'x.svg' ?>"
-                            alt="<?= $calendarAvailability[$date] ? 'Available' : 'Booked' ?>">
-                    <?php endif ?>
-                </div>
-            <?php endforeach ?>
-        </div>
-    </div>
+<h1 class="booking-hero-title">Book your stay</h1>
 </div>
 </header>
 
 <main>
+    <div class="booking-process_stages">
+        <div>
+            <h5>Room</h5>
+            <img src="" alt="icon_circle">
+        </div>
+        <div>
+            <h5>Features</h5>
+            <img src="" alt="icon_circle">
+        </div>
+        <div>
+            <h5>Payment</h5>
+            <img src="" alt="icon_circle">
+        </div>
+    </div>
+    <section class="booking-layout">
+        <div class="calendar">
+            <form class="calendar-booking" action="/php/bookingpage.php" method="GET">
+                <label class="calendar-field">
+                    <span>Check in</span>
+                    <input class="arrival" type="date" value="<?= $validDates ? htmlspecialchars($arrival) : '' ?>" name="arrival" min="2027-01-01" max="2027-01-30" required>
+                </label>
 
-    <section class="booking-process">
-        <div class="booking-process_stages">
-            <div>
-                <h5>Room</h5>
-                <img src="" alt="icon_circle">
-            </div>
-            <div>
-                <h5>Features</h5>
-                <img src="" alt="icon_circle">
-            </div>
-            <div>
-                <h5>Payment</h5>
-                <img src="" alt="icon_circle">
+                <label class="calendar-field">
+                    <span>Check out</span>
+                    <input class="departure" type="date" value="<?= $validDates ? htmlspecialchars($departure) : '' ?>" name="departure" min="2027-01-02" max="2027-01-31" required>
+                </label>
+                <select name="room-select">
+                    <option value="all">All rooms</option>
+                    <option value="1" <?= $selectedRoom === '1' ? 'selected' : "" ?>>Budget</option>
+                    <option value="2" <?= $selectedRoom === '2' ? 'selected' : "" ?>>Standard</option>
+                    <option value="3" <?= $selectedRoom === '3' ? 'selected' : "" ?>>Luxury</option>
+                </select>
+                <button type="submit">Check availability</button>
+            </form>
+            <div class="calendar-month">
+                <h2>JAN 2027</h2>
+                <div class="calendar-weekdays">
+                    <h3>Mo</h3>
+                    <h3>Tue</h3>
+                    <h3>Wed</h3>
+                    <h3>Thu</h3>
+                    <h3>Fri</h3>
+                    <h3>Sa</h3>
+                    <h3>Su</h3>
+                </div>
+                <div class="calendar-days">
+                    <?php foreach ($dates as $date) : ?>
+                        <?php $selectedDays = $validDates && $date >= $arrival && $date < $departure ?>
+                        <div class="calendar-day<?= $selectedDays ? ' selectedDays' : '' ?>">
+                            <?= date('j', strtotime($date)) ?>
+                            <?php if ($selectedRoom === 'all') : ?>
+                                <div class="showAvailableRooms">
+                                    <?= $calendarAvailability[$date] . "/" . count($rooms) ?>
+                                </div>
+                            <?php else: ?>
+                                <img src="../images/icons/<?= $calendarAvailability[$date] ? 'check.svg' : 'x.svg' ?>"
+                                    alt="<?= $calendarAvailability[$date] ? 'Available' : 'Booked' ?>">
+                            <?php endif ?>
+                        </div>
+                    <?php endforeach ?>
+                </div>
             </div>
         </div>
-        <?php if ($validDates) : ?>
-            <h4>Choose room</h4>
-            <div class="booking-process-rooms">
-                <?php foreach ($rooms as $room) : ?>
-                    <?php if ($selectedRoom !== 'all' && $selectedRoom != $room['id']) :
-                        continue;
-                    endif; ?>
-                    <?php $isRoomAvailable = false;
-                    if ($validDates) :
-                        $roomAvailabilityByDate = getRoomAvailabilityByDate($room['id'], $bookedRoomsByDate);
-                        $isRoomAvailable = isRoomAvailableForStay($roomAvailabilityByDate, $arrival, $departure);
-                    endif ?>
-                    <article class="room">
-                        <img src="<?= $room['image'] ?>" alt="<?= $room['type'] ?>">
-                        <div>
-                            <h3><?= $room['type'] ?></h3>
-                            <p><?= $room['description'] ?></p>
-                            <p class="room-price"><?= $room['price'] . ' coins' ?></p>
-                            <p class="room-status"><?= $isRoomAvailable ? 'Available' : 'Unavailable' ?></p>
-                            <button <?= $isRoomAvailable ? '' : 'disabled' ?>>Select room</button>
-                        </div>
-                    </article>
-                <?php endforeach; ?>
-            </div>
-        <?php endif; ?>
+
+        <section class="booking-process">
+            <?php if ($validDates) : ?>
+                <h4>Choose room</h4>
+                <div class="booking-process-rooms">
+                    <?php foreach ($rooms as $room) : ?>
+                        <?php if ($selectedRoom !== 'all' && $selectedRoom != $room['id']) :
+                            continue;
+                        endif; ?>
+                        <?php $isRoomAvailable = false;
+                        if ($validDates) :
+                            $roomAvailabilityByDate = getRoomAvailabilityByDate($room['id'], $bookedRoomsByDate);
+                            $isRoomAvailable = isRoomAvailableForStay($roomAvailabilityByDate, $arrival, $departure);
+                        endif ?>
+                        <article class="room">
+                            <img src="<?= $room['image'] ?>" alt="<?= $room['type'] ?>">
+                            <div>
+                                <h3><?= $room['type'] ?></h3>
+                                <p><?= $room['description'] ?></p>
+                                <p class="room-price"><?= $room['price'] . ' coins' ?></p>
+                                <p class="room-status"><?= $isRoomAvailable ? 'Available' : 'Unavailable' ?></p>
+                                <form action="bookingpage.php" method="post">
+                                    <input type="hidden" name="room_id" value="<?= $room['id'] ?>">
+                                    <button <?= $isRoomAvailable ? '' : 'disabled' ?>>Select room</button>
+                                </form>
+                            </div>
+                        </article>
+                    <?php endforeach; ?>
+                </div>
+            <?php endif; ?>
+        </section>
     </section>
 </main>
 </body>
