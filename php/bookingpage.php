@@ -1,5 +1,7 @@
 <?php
 
+session_start();
+
 require __DIR__ . '/functions.php';
 
 $validDates = false;
@@ -127,7 +129,10 @@ require_once __DIR__ . '/header.php'
                                 <p><?= $room['description'] ?></p>
                                 <p class="room-price"><?= $room['price'] . ' coins' ?></p>
                                 <p class="room-status"><?= $isRoomAvailable ? 'Available' : 'Unavailable' ?></p>
-                                <button <?= $isRoomAvailable ? '' : 'disabled' ?>>Select room</button>
+                                <form action="bookingpage.php" method="post">
+                                    <input type="hidden" name="room_id" value="<?= $room['id'] ?>">
+                                    <button <?= $isRoomAvailable ? '' : 'disabled' ?>>Select room</button>
+                                </form>
                             </div>
                         </article>
                     <?php endforeach; ?>

@@ -1,32 +1,10 @@
-.hero-video-booking {
-  width: 100%;
-  height: 60vh;
-  object-fit: cover;
-  object-position: center bottom;
-}
-
-.booking-hero-title {
-  position: absolute;
-  top: 50%;
-  left: 50%;
-  transform: translate(-50%, -50%);
-  z-index: 2;
-  font-family: var(--font-primary);
-  font-size: 64px;
-  font-weight: 400;
-  letter-spacing: 2px;
-  color: var(--color-text-light);
-  text-shadow: 0 2px 10px rgba(0, 0, 0, 0.3);
-  margin: 0;
-}
-
 .booking-process_stages {
-    display: flex;
+  display: flex;
 }
 
 .booking-process_stages div {
-    display: flex;
-    flex-direction: column;
+  display: flex;
+  flex-direction: column;
 }
 
 .booking-layout {
@@ -140,8 +118,8 @@
 }
 
 .calendar-booking button {
-    background-color: var(--color-primary);
-    color: var(--color-text-light);
+  background-color: var(--color-primary);
+  color: var(--color-text-light);
 }
 
 .showAvailableRooms {
@@ -150,7 +128,6 @@
   font-family: var(--font-secondary);
 }
 
-
 .booking-process-rooms {
   display: flex;
   flex-direction: column;
@@ -158,15 +135,14 @@
 }
 
 .room {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    background-color: #faf8f4;
-    border: 1px solid #e5dacc;
-    overflow: hidden;
-
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  background-color: #faf8f4;
+  border: 1px solid #e5dacc;
+  overflow: hidden;
 }
 
 .room img {
-    display: block;
-    width: 100%;
+  display: block;
+  width: 100%;
 }
