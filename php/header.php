@@ -15,7 +15,8 @@
 <body>
     <header class="hero">
         <section class="hero-hotelname-section">
-            <img src="/images/icons/ohana-logo-2.png" alt="hotel logo">
+            <img class="leef" src="/images/leef.png" alt="hotel logo">
+            <img  class="text" src="/images/ohana-logo-text.png" alt="hotel text">
         </section>
         <div class="hero-video-container">
             <video class="hero-video" autoplay muted loop playsinline>

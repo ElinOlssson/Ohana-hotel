@@ -21,18 +21,19 @@
 
 .hero-hotelname-section {
   display: flex;
-  justify-content: center;
+  flex-direction: column;
   align-items: center;
+  padding: 5px 0 0 0;
 }
 
-.hero-hotelname-section img {
-  width: 300px;
+.hero-hotelname-section .leef {
+  width: 50px;
   height: auto;
 }
 
-.hero-hotelname-section h1 {
-  font-family: var(--font-primary);
-  color: #936c45;
+.hero-hotelname-section .text {
+  width: 250px;
+  height: auto;
 }
 
 .hero-child nav {
@@ -40,7 +41,7 @@
   position: relative;
   justify-content: space-between;
   align-items: center;
-  padding: 10px 400px;
+  padding: 10px 300px;
   color: var(--color-text-light);
   margin-top: 20px;
 }
@@ -51,11 +52,12 @@
 
 .hero-child a {
   font-family: var(--font-primary);
-  font-size: 20px;
+  font-size: 14px;
+  font-weight: 200;
   text-decoration: none;
-  letter-spacing: 2px;
+  letter-spacing: 3px;
   text-transform: uppercase;
-   text-shadow: 0 2px 6px rgba(0, 0, 0, 0.6);
+  text-shadow: 0 2px 6px rgba(0, 0, 0, 0.3);
 }
 
 .hero-child a:hover {
@@ -65,6 +67,7 @@
 .calendar-index {
   display: grid;
   grid-template-columns: 1fr 1fr auto;
+  align-items: center;
   position: absolute;
   top: 60%;
   left: 28%;
@@ -72,8 +75,8 @@
   padding: 20px 30px;
   gap: 20px;
   background-color: #f7f5ef;
-  border-radius: 2px;
-  box-shadow: 0 8px 25px rgba(0, 0, 0, 0.5);
+  border-radius: 0;
+  box-shadow: 0 8px 25px rgba(0, 0, 0, 0.4);
 }
 
 .calendar-field {
@@ -82,8 +85,9 @@
   position: relative;
   gap: 5px;
   padding: 10px 20px;
-  border: 1px solid #d4cdc2;
-  border-radius: 8px;
+  border: none;
+  border-right: 1px solid #d4cdc2;
+  border-radius: 0;
   cursor: pointer;
   transition: background-color 0.3s ease;
 }
@@ -136,15 +140,16 @@ input[type="date"]:invalid::-webkit-datetime-edit {
   display: inline-block;
   position: relative;
   align-self: center;
-  border-radius: 10px;
   font-size: 14px;
   padding: 15px 15px;
-  border: none;
-  background-color: var(--color-primary);
-  color: var(--color-text-light);
+  border: 1px solid var(--color-primary);
+  background-color: transparent;
+  color: var(--color-primary);
+  font-family: var(--font-primary);
 }
 
 .calendar-index button:hover {
-  background-color: var(--color-text-dark);
+  background-color: var(--color-primary);
+  color: var(--color-text-light);
   cursor: pointer;
 }
