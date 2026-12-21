@@ -21,7 +21,7 @@
         </section>
         <div class="hero-video-container">
             <video class="hero-video" autoplay muted loop playsinline>
-                <source src="video/myohanavideo.mp4" type="video/mp4">
+                <source src="/video/myohanavideo.mp4" type="video/mp4">
             </video>
             <div class="hero-child">
                 <nav>

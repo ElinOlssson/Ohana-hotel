@@ -3,6 +3,7 @@
 
 
 <?php require_once __DIR__ . '/php/header.php' ?>
+
 <form class="calendar-index" action="/php/bookingpage.php" method="GET">
     <label class="calendar-field">
         <span>Check in</span>
