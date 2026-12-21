@@ -1,8 +1,17 @@
+* {
+    box-sizing: border-box;
+    margin: 0;
+}
+
+
 :root {
---color-background: #f3d2d2; 
+--color-background: #f7f5ef; 
 --color-primary: #603808;
+--color-primary-variant: #89500b;
 --color-secondary: #f3d5b5;
 --color-accent: #276e14;
 --color-text-dark: #583101;
 --color-text-light: #f5f1f1;
+--font-primary: "DM Serif Display", serif;
+--font-secondary: "Inter", sans-serif;
 }
