@@ -47,9 +47,9 @@ $database->exec("
 
         INSERT OR IGNORE INTO rooms(type, price, image, description)
     VALUES
-        ('budget', 2, '/images/budget.png', 'Discover the charm of island living in our cozy Budget Room. Warm wooden furnishings, natural materials and traditional Hawaiian details create a welcoming atmosphere. Surrounded by lush tropical greenery, it offers a peaceful and comfortable retreat for your island adventure.'),
-        ('standard', 4, '/images/standard.png', 'Wake up to beautiful ocean views in our inviting Standard Room. Inspired by the Hawaiian coastline, the room combines elegant blue accents with natural materials and tropical details. Enjoy a relaxing moment on your private balcony overlooking the ocean and swaying palm trees.'), 
-        ('luxury', 6, '/images/luxuryroom.png', 'Experience the ultimate island escape in our spacious Luxury Room. Enjoy elegant Hawaiian-inspired interiors, a comfortable lounge area and a large private terrace with breathtaking ocean views. Relax on your sun lounger, surrounded by tropical greenery, and embrace the peaceful spirit of Hawaii.');
+        ('budget', 2, '/images/rooms/budget.png', 'Discover the charm of island living in our cozy Budget Room. Warm wooden furnishings, natural materials and traditional Hawaiian details create a welcoming atmosphere. Surrounded by lush tropical greenery, it offers a peaceful and comfortable retreat for your island adventure.'),
+        ('standard', 4, '/images/rooms/standard.png', 'Wake up to beautiful ocean views in our inviting Standard Room. Inspired by the Hawaiian coastline, the room combines elegant blue accents with natural materials and tropical details. Enjoy a relaxing moment on your private balcony overlooking the ocean and swaying palm trees.'), 
+        ('luxury', 6, '/images/rooms/luxuryroom.png', 'Experience the ultimate island escape in our spacious Luxury Room. Enjoy elegant Hawaiian-inspired interiors, a comfortable lounge area and a large private terrace with breathtaking ocean views. Relax on your sun lounger, surrounded by tropical greenery, and embrace the peaceful spirit of Hawaii.');
         
     INSERT OR IGNORE INTO features(feature, activity, tier, price)
     VALUES 

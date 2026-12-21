@@ -43,6 +43,20 @@ require_once __DIR__ . '/header.php'
 </header>
 
 <main>
+    <div class="booking-process_stages">
+        <div>
+            <h5>Room</h5>
+            <img src="" alt="icon_circle">
+        </div>
+        <div>
+            <h5>Features</h5>
+            <img src="" alt="icon_circle">
+        </div>
+        <div>
+            <h5>Payment</h5>
+            <img src="" alt="icon_circle">
+        </div>
+    </div>
     <section class="booking-layout">
         <div class="calendar">
             <form class="calendar-booking" action="/php/bookingpage.php" method="GET">
@@ -94,20 +108,6 @@ require_once __DIR__ . '/header.php'
         </div>
 
         <section class="booking-process">
-            <div class="booking-process_stages">
-                <div>
-                    <h5>Room</h5>
-                    <img src="" alt="icon_circle">
-                </div>
-                <div>
-                    <h5>Features</h5>
-                    <img src="" alt="icon_circle">
-                </div>
-                <div>
-                    <h5>Payment</h5>
-                    <img src="" alt="icon_circle">
-                </div>
-            </div>
             <?php if ($validDates) : ?>
                 <h4>Choose room</h4>
                 <div class="booking-process-rooms">
