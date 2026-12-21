@@ -52,6 +52,7 @@ if ($selectedRoom === 'all') {
         <button type="submit">Check availability</button>
     </form>
     <div class="calendar-month">
+        <h2>JAN 2027</h2>
         <div class="calendar-weekdays">
             <h3>Mo</h3>
             <h3>Tue</h3>
