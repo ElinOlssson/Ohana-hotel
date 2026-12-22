@@ -401,3 +401,53 @@ input[type="date"]:invalid::-webkit-datetime-edit {
   display: block;
   width: 100%;
 }
+
+/*steg features*/
+
+.choose-feature {
+  display: flex;
+  justify-content: center;
+  font-family: var(--font-secondary);
+  font-weight: 400;
+  font-size: calc(28rem / 16);
+}
+
+.container-summary-features {
+  display: grid;
+  grid-template-columns: 3fr 1fr;
+  gap: 20px;
+  margin-top: 60px;
+}
+
+.container-selector-and-features {
+  display: block;
+  gap: 50px;
+  margin-left: 50px;
+}
+
+.feature-cards {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  margin-top: 40px;
+  gap: 20px;
+}
+
+.feature {
+  padding: 20px;
+  background-color: var(--color-primary);
+  height: 300px;
+}
+
+.summary {
+  display: flex;
+  flex-direction: column;
+  justify-items: center;
+  align-items: center;
+  margin: 0px;
+  margin-right: 20px;
+  width: 330px;
+  height: 400px;
+  padding: 30px;
+  gap: 0px;
+  background-color: #8c8070;
+}
