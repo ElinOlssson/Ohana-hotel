@@ -1,7 +1,24 @@
-<?php $features = getFeatures($database);
+<?php
+
+$features = getFeatures($database);
 
 $selectedCategory = $_GET['category'] ?? 'all';
 $selectedTier = $_GET['tier'] ?? 'all';
+
+if (isset($_POST['add_features'])) {
+    $boxes = $_POST['boxes'] ?? [];
+    $_SESSION['booking']['features'] = $boxes;
+}
+
+if (isset($_POST['remove_features'])) {
+    $_SESSION['booking']['features'] = [];
+}
+
+if (isset($_POST['continue_payment'])) {
+    $_SESSION['booking']['step'] = 'payment';
+}
+
+$chosenFeatures = $_SESSION['booking']['features'] ?? [];
 
 ?>
 
@@ -29,21 +46,28 @@ $selectedTier = $_GET['tier'] ?? 'all';
             </select>
             <button type="submit">submit</button>
         </form>
-        <div class="feature-cards">
-            <?php foreach ($features as $feature): ?>
-                <?php if ($selectedCategory === 'all' || $feature['activity'] === $selectedCategory) : ?>
-                    <?php if ($selectedTier === 'all' || $feature['tier'] === $selectedTier) : ?>
-                        <form action="bookingpage.php" method="post">
-                            <article class="feature">
-                                <h1><?= $feature['feature'] ?></h1>
-                                <p><?= $feature['price'] . ' Coins'?></p>
-                                <input type="checkbox">
-                            </article>
-                        </form>
+        <form action="#features" method="post">
+            <div class="feature-cards">
+                <?php foreach ($features as $feature): ?>
+                    <?php if ($selectedCategory === 'all' || $feature['activity'] === $selectedCategory) : ?>
+                        <?php if ($selectedTier === 'all' || $feature['tier'] === $selectedTier) : ?>
+                            <label class="feature">
+                                <input type="checkbox" name="boxes[]" value="<?= $feature['id'] ?>" <?= in_array((string)$feature['id'], $chosenFeatures, true) ? 'checked' : '' ?>>
+                                <div class="feature-content">
+                                    <h1><?= htmlspecialchars($feature['feature']) ?></h1>
+                                    <p><?= $feature['price'] . ' Coins' ?></p>
+                                </div>
+                            </label>
+                        <?php endif ?>
                     <?php endif ?>
-                <?php endif ?>
-            <?php endforeach ?>
-        </div>
+                <?php endforeach ?>
+            </div>
+            <button type="submit" name="add_features">add features</button>
+            <button type="submit" name="remove_features">remove all features</button>
+        </form>
     </section>
     <div class="summary"><?php require __DIR__ . '/summary.php' ?></div>
+    <form action="#payment" method="post">
+        <button type="submit" name="continue_payment">continue to payment</button>
+    </form>
 </section>
