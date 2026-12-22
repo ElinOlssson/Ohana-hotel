@@ -2,17 +2,14 @@
 
 session_start();
 
-if (
-    $_SERVER['REQUEST_METHOD'] === 'GET' &&
-    !isset($_GET['arrival'], $_GET['departure'])
-) {
-    unset($_SESSION['booking']);
-}
-
 require __DIR__ . '/functions.php';
 
 $validDates = false;
 $nights = 0;
+$rooms = getRooms($database);
+$dates = getDates();
+$bookings = getCurrentBookings($database);
+$bookedRoomsByDate = getBookedRoomsByDate($bookings, $dates);
 
 if (isset($_GET['arrival'], $_GET['departure'])) {
     $arrival = ($_GET['arrival']);

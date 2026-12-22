@@ -59,10 +59,10 @@ $database->exec("
         ('dinner & hula show', 'hotel-specific', 'basic', 4),
         ('guided island tour', 'hotel-specific', 'premium', 7),
         ('private volcano experience', 'hotel-specific', 'superior', 9),
-        ('mp3 player', 'economy', 'media', 2),
-        ('tv', 'basic', 'media', 4),
-        ('pool', 'economy', 'water', 2),
-        ('scuba diving', 'basic', 'water', 4);
+        ('mp3 player', 'media', 'economy', 2),
+        ('tv', 'media', 'basic', 4),
+        ('pool', 'water', 'economy', 2),
+        ('scuba diving', 'water', 'basic', 4);
 
     INSERT OR IGNORE INTO users(username)
     VALUES 
