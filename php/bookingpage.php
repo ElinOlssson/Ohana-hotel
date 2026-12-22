@@ -45,6 +45,15 @@ if (isset($_POST['room_id'], $_SESSION['booking']['arrival'], $_SESSION['booking
 }
 $step = $_SESSION['booking']['step'] ?? 'rooms';
 
+//bokingsprocess-val av icon-beroende-på-steg
+$roomIcon = $step === 'rooms' ? 'active.svg' : 'circle-check (1).svg';
+$featureIcon = $step === 'features' ? 'active.svg' : 'circle (1).svg';
+$paymentIcon = $step === 'payment' ? 'active.svg' : 'circle (1).svg';
+
+if($step === 'payment') {
+    $featureIcon = 'circle-check (1).svg';
+}
+
 echo '<pre>';
 var_dump($_SESSION);
 echo '</pre>';
@@ -87,15 +96,15 @@ require_once __DIR__ . '/header.php'
     <div class="booking-process_stages">
         <div>
             <h5>Room</h5>
-            <img src="" alt="icon_circle">
+            <img src="../images/icons/<?= $roomIcon ?>" alt="icon_circle">
         </div>
         <div>
             <h5>Features</h5>
-            <img src="" alt="icon_circle">
+            <img src="../images/icons/<?= $featureIcon ?>" alt="icon_circle">
         </div>
         <div>
             <h5>Payment</h5>
-            <img src="" alt="icon_circle">
+            <img src="../images/icons/<?= $paymentIcon ?>" alt="icon_circle">
         </div>
     </div>
     <section class="booking-layout">
