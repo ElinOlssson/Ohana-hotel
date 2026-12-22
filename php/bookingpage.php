@@ -2,6 +2,13 @@
 
 session_start();
 
+if (
+    $_SERVER['REQUEST_METHOD'] === 'GET' &&
+    !isset($_GET['arrival'], $_GET['departure'])
+) {
+    unset($_SESSION['booking']);
+}
+
 require __DIR__ . '/functions.php';
 
 $validDates = false;
@@ -50,7 +57,7 @@ $roomIcon = $step === 'rooms' ? 'active.svg' : 'circle-check (1).svg';
 $featureIcon = $step === 'features' ? 'active.svg' : 'circle (1).svg';
 $paymentIcon = $step === 'payment' ? 'active.svg' : 'circle (1).svg';
 
-if($step === 'payment') {
+if ($step === 'payment') {
     $featureIcon = 'circle-check (1).svg';
 }
 
@@ -76,8 +83,6 @@ if ($selectedRoom === 'all') {
     $calendarAvailability = getRoomAvailabilityByDate(3, $bookedRoomsByDate);
 }
 
-
-
 ?>
 
 <?php
@@ -91,7 +96,6 @@ require_once __DIR__ . '/header.php'
 <h1 class="booking-hero-title">Book your stay</h1>
 </div>
 </header>
-
 <main>
     <div class="booking-process_stages">
         <div>
@@ -107,66 +111,15 @@ require_once __DIR__ . '/header.php'
             <img src="../images/icons/<?= $paymentIcon ?>" alt="icon_circle">
         </div>
     </div>
-    <section class="booking-layout">
-        <div class="calendar">
-            <form class="calendar-booking" action="/php/bookingpage.php" method="GET">
-                <label class="calendar-field">
-                    <span>Check in</span>
-                    <input class="arrival" type="date" value="<?= $validDates ? htmlspecialchars($arrival) : '' ?>" name="arrival" min="2027-01-01" max="2027-01-30" required>
-                </label>
 
-                <label class="calendar-field">
-                    <span>Check out</span>
-                    <input class="departure" type="date" value="<?= $validDates ? htmlspecialchars($departure) : '' ?>" name="departure" min="2027-01-02" max="2027-01-31" required>
-                </label>
-                <select name="room-select">
-                    <option value="all">All rooms</option>
-                    <option value="1" <?= $selectedRoom === '1' ? 'selected' : "" ?>>Budget</option>
-                    <option value="2" <?= $selectedRoom === '2' ? 'selected' : "" ?>>Standard</option>
-                    <option value="3" <?= $selectedRoom === '3' ? 'selected' : "" ?>>Luxury</option>
-                </select>
-                <button type="submit">Check availability</button>
-            </form>
-            <div class="calendar-month">
-                <h2>JAN 2027</h2>
-                <div class="calendar-weekdays">
-                    <h3>Mo</h3>
-                    <h3>Tue</h3>
-                    <h3>Wed</h3>
-                    <h3>Thu</h3>
-                    <h3>Fri</h3>
-                    <h3>Sa</h3>
-                    <h3>Su</h3>
-                </div>
-                <div class="calendar-days">
-                    <?php foreach ($dates as $date) : ?>
-                        <?php $selectedDays = $validDates && $date >= $arrival && $date < $departure ?>
-                        <div class="calendar-day<?= $selectedDays ? ' selectedDays' : '' ?>">
-                            <?= date('j', strtotime($date)) ?>
-                            <?php if ($selectedRoom === 'all') : ?>
-                                <div class="showAvailableRooms">
-                                    <?= $calendarAvailability[$date] . "/" . count($rooms) ?>
-                                </div>
-                            <?php else: ?>
-                                <img src="../images/icons/<?= $calendarAvailability[$date] ? 'check.svg' : 'x.svg' ?>"
-                                    alt="<?= $calendarAvailability[$date] ? 'Available' : 'Booked' ?>">
-                            <?php endif ?>
-                        </div>
-                    <?php endforeach ?>
-                </div>
-            </div>
-        </div>
+    <?php if ($step === 'rooms') : ?>
+        <?php require __DIR__ . '/bookingprocess/rooms.php'  ?>
+    <?php elseif ($step === 'features') : ?>
+        <?php require __DIR__ . '/bookingprocess/features.php' ?>
+    <?php elseif ($step === 'payment') : ?>
+        <?php require __DIR__ . '/bookingprocess/payment.php' ?>
+    <?php endif ?>
 
-        <section class="booking-process">
-            <?php if($step === 'rooms') : ?>
-                <?php require __DIR__ . '/bookingprocess/rooms.php'  ?>
-            <?php elseif($step === 'features') :?>
-                <?php require __DIR__ . '/bookingprocess/features.php'?>
-            <?php elseif($step === 'payment') :?>
-                <?php require __DIR__ . '/bookingprocess/payment.php'?>
-        <?php endif ?>
-        </section>
-    </section>
 </main>
 </body>
 
