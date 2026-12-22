@@ -7,7 +7,15 @@ $selectedTier = $_GET['tier'] ?? 'all';
 
 if (isset($_POST['add_features'])) {
     $boxes = $_POST['boxes'] ?? [];
-    $_SESSION['booking']['features'] = $boxes;
+    $validId = array_column($features, 'id');
+    $validatedFeatures = [];
+    foreach($boxes as $box) {
+        if(in_array($box, $validId)) {
+            $validatedFeatures[] = $box;
+        }
+    }
+
+    $_SESSION['booking']['features'] = $validatedFeatures;
 }
 
 if (isset($_POST['remove_features'])) {
