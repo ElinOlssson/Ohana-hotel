@@ -18,7 +18,7 @@ if ($validDates) {
         ($_SESSION['booking']['arrival'] ?? null) !== $arrival ||
         ($_SESSION['booking']['departure'] ?? null) !== $departure
     ) {
-        unset($_SESSION['booking']['room_id']);
+        unset($_SESSION['booking']);
     }
     $_SESSION['booking']['arrival'] = $arrival;
     $_SESSION['booking']['departure'] = $departure;
@@ -31,6 +31,13 @@ if (isset($_POST['room_id'], $_SESSION['booking']['arrival'], $_SESSION['booking
     $isRoomAvailable = isRoomAvailableForStay($availability, $_SESSION['booking']['arrival'], $_SESSION['booking']['departure']);
     if ($isRoomAvailable) {
         $_SESSION['booking']['room_id'] = $_POST['room_id'];
+
+        foreach ($rooms as $room) {
+            if ($room['id'] == $_SESSION['booking']['room_id']) {
+                $totalRoomPrice = $room['price'] * $_SESSION['booking']['nights'];
+                $_SESSION['booking']['totaleRoomPrice'] = $totalRoomPrice;
+            }
+        }
     }
 }
 
@@ -153,13 +160,14 @@ require_once __DIR__ . '/header.php'
                         <article class="room">
                             <img src="<?= $room['image'] ?>" alt="<?= $room['type'] ?>">
                             <div>
-                                <h3><?= htmlspecialchars($room['type'] )?></h3>
+                                <h3><?= htmlspecialchars($room['type']) ?></h3>
                                 <p><?= htmlspecialchars($room['description']) ?></p>
                                 <p>check-in 15.00 och check-out 11.00</p>
                                 <p>Single room · 1 guest</p>
-                                <p class="room-price"><?= $room['price'] . ' coins' . ' /per night'?></p>
-                                <?php $totalPrice = $nights * $room['price']; ?>
-                                <p class="room-price"><?= $totalPrice ?> . ' coins for ' . <?= $nights ?></p>
+                                <p class="room-price"><?= $room['price'] . ' coins' . ' /per night' ?></p>
+                                <?php $roomTotalPrice = $nights * $room['price']; ?>
+                                <p class="room-price"><?= $roomTotalPrice . ' coins for ' . $nights ?>
+                                <?= $nights === 1 ? 'night' : 'nights' ?>
                                 <p class="room-status"><?= $isRoomAvailable ? 'Available' : 'Unavailable' ?></p>
                                 <form action="bookingpage.php" method="post">
                                     <input type="hidden" name="room_id" value="<?= $room['id'] ?>">
