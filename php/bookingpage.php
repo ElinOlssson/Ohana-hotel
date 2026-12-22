@@ -5,6 +5,7 @@ session_start();
 require __DIR__ . '/functions.php';
 
 $validDates = false;
+$nights = 0;
 
 if (isset($_GET['arrival'], $_GET['departure'])) {
     $arrival = ($_GET['arrival']);
@@ -21,6 +22,8 @@ if ($validDates) {
     }
     $_SESSION['booking']['arrival'] = $arrival;
     $_SESSION['booking']['departure'] = $departure;
+    $nights = calculateNights($_SESSION['booking']['arrival'], $_SESSION['booking']['departure']);
+    $_SESSION['booking']['nights'] = $nights;
 }
 
 if (isset($_POST['room_id'], $_SESSION['booking']['arrival'], $_SESSION['booking']['departure']) && in_array($_POST['room_id'], ['1', '2', '3'], true) && validateCalenderDates($_SESSION['booking']['arrival'], $_SESSION['booking']['departure'])) {
@@ -52,6 +55,8 @@ if ($selectedRoom === 'all') {
 } elseif ($selectedRoom === '3') {
     $calendarAvailability = getRoomAvailabilityByDate(3, $bookedRoomsByDate);
 }
+
+
 
 ?>
 
@@ -150,7 +155,11 @@ require_once __DIR__ . '/header.php'
                             <div>
                                 <h3><?= htmlspecialchars($room['type'] )?></h3>
                                 <p><?= htmlspecialchars($room['description']) ?></p>
-                                <p class="room-price"><?= $room['price'] . ' coins' ?></p>
+                                <p>check-in 15.00 och check-out 11.00</p>
+                                <p>Single room · 1 guest</p>
+                                <p class="room-price"><?= $room['price'] . ' coins' . ' /per night'?></p>
+                                <?php $totalPrice = $nights * $room['price']; ?>
+                                <p class="room-price"><?= $totalPrice ?> . ' coins for ' . <?= $nights ?></p>
                                 <p class="room-status"><?= $isRoomAvailable ? 'Available' : 'Unavailable' ?></p>
                                 <form action="bookingpage.php" method="post">
                                     <input type="hidden" name="room_id" value="<?= $room['id'] ?>">
