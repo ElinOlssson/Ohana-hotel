@@ -36,10 +36,14 @@ if (isset($_POST['room_id'], $_SESSION['booking']['arrival'], $_SESSION['booking
             if ($room['id'] == $_SESSION['booking']['room_id']) {
                 $totalRoomPrice = $room['price'] * $_SESSION['booking']['nights'];
                 $_SESSION['booking']['totaleRoomPrice'] = $totalRoomPrice;
+
+                //går vidare till nästa steg i bokningsprocessen
+                $_SESSION['booking']['step'] = 'features';
             }
         }
     }
 }
+$step = $_SESSION['booking']['step'] ?? 'rooms';
 
 echo '<pre>';
 var_dump($_SESSION);
@@ -145,39 +149,13 @@ require_once __DIR__ . '/header.php'
         </div>
 
         <section class="booking-process">
-            <?php if ($validDates) : ?>
-                <h4>Choose room</h4>
-                <div class="booking-process-rooms">
-                    <?php foreach ($rooms as $room) : ?>
-                        <?php if ($selectedRoom !== 'all' && $selectedRoom != $room['id']) :
-                            continue;
-                        endif; ?>
-                        <?php $isRoomAvailable = false;
-                        if ($validDates) :
-                            $roomAvailabilityByDate = getRoomAvailabilityByDate($room['id'], $bookedRoomsByDate);
-                            $isRoomAvailable = isRoomAvailableForStay($roomAvailabilityByDate, $arrival, $departure);
-                        endif ?>
-                        <article class="room">
-                            <img src="<?= $room['image'] ?>" alt="<?= $room['type'] ?>">
-                            <div>
-                                <h3><?= htmlspecialchars($room['type']) ?></h3>
-                                <p><?= htmlspecialchars($room['description']) ?></p>
-                                <p>check-in 15.00 och check-out 11.00</p>
-                                <p>Single room · 1 guest</p>
-                                <p class="room-price"><?= $room['price'] . ' coins' . ' /per night' ?></p>
-                                <?php $roomTotalPrice = $nights * $room['price']; ?>
-                                <p class="room-price"><?= $roomTotalPrice . ' coins for ' . $nights ?>
-                                <?= $nights === 1 ? 'night' : 'nights' ?>
-                                <p class="room-status"><?= $isRoomAvailable ? 'Available' : 'Unavailable' ?></p>
-                                <form action="bookingpage.php" method="post">
-                                    <input type="hidden" name="room_id" value="<?= $room['id'] ?>">
-                                    <button <?= $isRoomAvailable ? '' : 'disabled' ?>>Select room</button>
-                                </form>
-                            </div>
-                        </article>
-                    <?php endforeach; ?>
-                </div>
-            <?php endif; ?>
+            <?php if($step === 'rooms') : ?>
+                <?php require __DIR__ . '/bookingprocess/rooms.php'  ?>
+            <?php elseif($step === 'features') :?>
+                <?php require __DIR__ . '/bookingprocess/features.php'?>
+            <?php elseif($step === 'payment') :?>
+                <?php require __DIR__ . '/bookingprocess/payment.php'?>
+        <?php endif ?>
         </section>
     </section>
 </main>
