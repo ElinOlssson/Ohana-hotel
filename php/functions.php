@@ -130,7 +130,12 @@ function calculateNights(string $arrival, string $departure): int {
 //Avslut på kalender funktioner
 
 
-//På
+//funktioner features
 
+function getFeatures(PDO $database): array {
+    $statement = $database->query('SELECT * FROM features');
+    $response = $statement->fetchAll(PDO::FETCH_ASSOC);
+    return $response;
+    }
 
 //Påbörjar funktioner koppling centralbanken
