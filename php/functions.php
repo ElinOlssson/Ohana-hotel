@@ -119,6 +119,13 @@ function isRoomAvailableForStay(array $roomAvailableByDate, string $arrival, str
     }
     return true;
 }
+//räkna antal nätter
+function calculateNights(string $arrival, string $departure): int {
+    $arrival = new DateTime($arrival);
+    $departure = new DateTime($departure);
+    $nights = date_diff($arrival, $departure);
+    return $nights->days;
+}
 
 //Avslut på kalender funktioner
 
