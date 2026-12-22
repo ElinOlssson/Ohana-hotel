@@ -3,9 +3,6 @@
 $selectedCategory = $_GET['category'] ?? 'all';
 $selectedTier = $_GET['tier'] ?? 'all';
 
-var_dump($_GET);
-var_dump($selectedCategory);
-var_dump($features);
 ?>
 
 <h4>Choose features</h4>
