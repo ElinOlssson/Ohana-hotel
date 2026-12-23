@@ -4,18 +4,25 @@ $features = getFeatures($database);
 
 $selectedCategory = $_GET['category'] ?? 'all';
 $selectedTier = $_GET['tier'] ?? 'all';
+$chosenFeatures = $_SESSION['booking']['features'] ?? [];
+$filteredFeatures = filterFeatures($features, $selectedCategory, $selectedTier);
+$visibleFeatureIds = array_column($filteredFeatures, 'id');
 
 if (isset($_POST['add_features'])) {
     $boxes = $_POST['boxes'] ?? [];
     $validId = array_column($features, 'id');
     $validatedFeatures = [];
-    foreach($boxes as $box) {
-        if(in_array($box, $validId)) {
+    foreach ($boxes as $box) {
+        if (in_array($box, $validId)) {
             $validatedFeatures[] = $box;
         }
     }
 
-    $_SESSION['booking']['features'] = $validatedFeatures;
+    $remainingFeatures = array_diff($chosenFeatures, $visibleFeatureIds);
+
+    $mergedFeatures = array_merge($remainingFeatures, $validatedFeatures);
+
+    $_SESSION['booking']['features'] = $mergedFeatures;
 }
 
 if (isset($_POST['remove_features'])) {
@@ -25,7 +32,6 @@ if (isset($_POST['remove_features'])) {
 if (isset($_POST['continue_payment'])) {
     $_SESSION['booking']['step'] = 'payment';
 }
-
 $chosenFeatures = $_SESSION['booking']['features'] ?? [];
 $selectedFeatures = getChosenFeatures($features, $chosenFeatures);
 
@@ -57,21 +63,17 @@ $selectedFeatures = getChosenFeatures($features, $chosenFeatures);
         </form>
         <form action="#features" method="post">
             <div class="feature-cards">
-                <?php foreach ($features as $feature): ?>
-                    <?php if ($selectedCategory === 'all' || $feature['activity'] === $selectedCategory) : ?>
-                        <?php if ($selectedTier === 'all' || $feature['tier'] === $selectedTier) : ?>
-                            <label class="feature">
-                                <input type="checkbox" name="boxes[]" value="<?= $feature['id'] ?>" <?= in_array((string)$feature['id'], $chosenFeatures, true) ? 'checked' : '' ?>>
-                                <div class="feature-content">
-                                    <h1><?= htmlspecialchars($feature['feature']) ?></h1>
-                                    <p><?= $feature['price'] . ' Coins' ?></p>
-                                </div>
-                            </label>
-                        <?php endif ?>
-                    <?php endif ?>
+                <?php foreach ($filteredFeatures as $feature): ?>
+                    <label class="feature">
+                        <input type="checkbox" name="boxes[]" value="<?= $feature['id'] ?>" <?= in_array((string)$feature['id'], $chosenFeatures, true) ? 'checked' : '' ?>>
+                        <div class="feature-content">
+                            <h1><?= htmlspecialchars($feature['feature']) ?></h1>
+                            <p><?= $feature['price'] . ' Coins' ?></p>
+                        </div>
+                    </label>
                 <?php endforeach ?>
             </div>
-            <button type="submit" name="add_features">add features</button>
+            <button type="submit" name="add_features">Save selection</button>
             <button type="submit" name="remove_features">remove all features</button>
         </form>
     </section>

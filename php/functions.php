@@ -144,7 +144,8 @@ function getChosenFeatures(array $features, array $chosenFeatures): array
 }
 
 
-function calculateFeaturePrice(array $selectedFeatures): int {
+function calculateFeaturePrice(array $selectedFeatures): int
+{
     $totaleFeaturePrice = 0;
     foreach ($selectedFeatures as $feature) {
         $totaleFeaturePrice += $feature['price'];
@@ -153,5 +154,17 @@ function calculateFeaturePrice(array $selectedFeatures): int {
 }
 
 
+function filterFeatures(array $features, string $selectedCategory, string $selectedTier): array
+{
+    $filteredFeature = [];
+    foreach ($features as $feature) {
+        if ($selectedCategory === 'all' || $feature['activity'] === $selectedCategory) {
+            if ($selectedTier === 'all' || $feature['tier'] === $selectedTier) {
+                $filteredFeature[] = $feature;
+            }
+        }
+    }
+    return $filteredFeature;
+}
 
 //Påbörjar funktioner koppling centralbanken
