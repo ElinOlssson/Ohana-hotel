@@ -1,8 +1,12 @@
 <?php
-$booking = $_SESSION['booking'] ?? [];
 $features = getFeatures($database);
 $chosenFeatures = $_SESSION['booking']['features'] ?? [];
 $selectedFeatures = getChosenFeatures($features, $chosenFeatures);
+$featuresPriceTotal = calculateFeaturePrice($selectedFeatures);
+$_SESSION['booking']['totaleFeaturePrice'] = $featuresPriceTotal;
+
+$_SESSION['booking']['totalePrice'] = $_SESSION['booking']['totaleRoomPrice'] + $_SESSION['booking']['totaleFeaturePrice'];
+$booking = $_SESSION['booking'] ?? [];
 ?>
 
 <p>Check in: <?= $booking['arrival'] ?></p>
@@ -19,3 +23,6 @@ $selectedFeatures = getChosenFeatures($features, $chosenFeatures);
         </div>
     <?php endforeach ?>
 <?php endif ?>
+
+<p>Price for extras: <?= $booking['totaleFeaturePrice'] ?></p>
+<p>Total: <?= $booking['totalePrice'] ?></p>

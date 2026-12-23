@@ -143,4 +143,15 @@ function getChosenFeatures(array $features, array $chosenFeatures): array
     return $selectedFeatures;
 }
 
+
+function calculateFeaturePrice(array $selectedFeatures): int {
+    $totaleFeaturePrice = 0;
+    foreach ($selectedFeatures as $feature) {
+        $totaleFeaturePrice += $feature['price'];
+    }
+    return $totaleFeaturePrice;
+}
+
+
+
 //Påbörjar funktioner koppling centralbanken
