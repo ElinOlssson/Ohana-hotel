@@ -27,6 +27,7 @@ if (isset($_POST['continue_payment'])) {
 }
 
 $chosenFeatures = $_SESSION['booking']['features'] ?? [];
+$selectedFeatures = getChosenFeatures($features, $chosenFeatures);
 
 ?>
 

@@ -131,4 +131,16 @@ function getFeatures(PDO $database): array
     return $response;
 }
 
+function getChosenFeatures(array $features, array $chosenFeatures): array
+{
+
+    $selectedFeatures = [];
+    foreach ($features as $feature) {
+        if (in_array($feature['id'], $chosenFeatures)) {
+            $selectedFeatures[] = $feature;
+        }
+    }
+    return $selectedFeatures;
+}
+
 //Påbörjar funktioner koppling centralbanken
