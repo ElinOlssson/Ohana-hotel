@@ -2,17 +2,20 @@
 
 session_start();
 
-if (
-    $_SERVER['REQUEST_METHOD'] === 'GET' &&
-    !isset($_GET['arrival'], $_GET['departure'])
-) {
-    unset($_SESSION['booking']);
-}
-
 require __DIR__ . '/functions.php';
 
 $validDates = false;
 $nights = 0;
+$rooms = getRooms($database);
+$dates = getDates();
+$bookings = getCurrentBookings($database);
+$bookedRoomsByDate = getBookedRoomsByDate($bookings, $dates);
+$features = getFeatures($database);
+$selectedCategory = $_GET['category'] ?? 'all';
+$selectedTier = $_GET['tier'] ?? 'all';
+$filteredFeatures = filterFeatures($features, $selectedCategory, $selectedTier);
+$visibleFeatureIds = array_column($filteredFeatures, 'id');
+
 
 if (isset($_GET['arrival'], $_GET['departure'])) {
     $arrival = ($_GET['arrival']);
@@ -50,6 +53,36 @@ if (isset($_POST['room_id'], $_SESSION['booking']['arrival'], $_SESSION['booking
         }
     }
 }
+
+$chosenFeatures = $_SESSION['booking']['features'] ?? [];
+
+if (isset($_POST['add_features']) || isset($_POST['continue_payment'])) {
+    $boxes = $_POST['boxes'] ?? [];
+    $validId = array_column($features, 'id');
+    $validatedFeatures = [];
+    foreach ($boxes as $box) {
+        if (in_array($box, $validId)) {
+            $validatedFeatures[] = $box;
+        }
+    }
+
+    $remainingFeatures = array_diff($chosenFeatures, $visibleFeatureIds);
+
+    $mergedFeatures = array_merge($remainingFeatures, $validatedFeatures);
+
+    $_SESSION['booking']['features'] = $mergedFeatures;
+}
+
+if (isset($_POST['remove_features'])) {
+    $_SESSION['booking']['features'] = [];
+}
+
+if (isset($_POST['continue_payment'])) {
+    $_SESSION['booking']['step'] = 'payment';
+}
+
+$chosenFeatures = $_SESSION['booking']['features'] ?? [];
+$selectedFeatures = getChosenFeatures($features, $chosenFeatures);
 $step = $_SESSION['booking']['step'] ?? 'rooms';
 
 //bokingsprocess-val av icon-beroende-på-steg

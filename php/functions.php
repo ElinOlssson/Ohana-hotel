@@ -15,7 +15,6 @@ function getDates(): array
     }
     return $dates;
 }
-$dates = getDates();
 
 //Hämtar befintliga bokningar
 function getCurrentBookings(PDO $database): array
@@ -24,7 +23,6 @@ function getCurrentBookings(PDO $database): array
     $bookings = $statement->fetchAll(PDO::FETCH_ASSOC);
     return $bookings;
 }
-$bookings = getCurrentBookings($database);
 
 //Får bokade rums-ID:n per datum
 function getBookedRoomsByDate(array $bookings, array $dates): array
@@ -44,9 +42,6 @@ function getBookedRoomsByDate(array $bookings, array $dates): array
     return $bookedRoomsByDate;
 }
 
-$bookedRoomsByDate = getBookedRoomsByDate($bookings, $dates);
-
-
 //Hämtar rum och priser
 function getRooms(PDO $database): array
 {
@@ -54,8 +49,6 @@ function getRooms(PDO $database): array
     $rooms = $statement->fetchAll(PDO::FETCH_ASSOC);
     return $rooms;
 }
-
-$rooms = getRooms($database);
 
 
 //Räknar hur många rum som är tillgängliga per datum
@@ -70,8 +63,6 @@ function availableRoomCountByDate(array $rooms, array $bookedRoomsByDate): array
     }
     return $availableRoomsByDate;
 }
-
-$availableRoomCountByDate = availableRoomCountByDate($rooms, $bookedRoomsByDate);
 
 //Kollar valt rums tillgänglighet per datum
 function getRoomAvailabilityByDate(int $roomId, array $bookedRoomsByDate): array
@@ -120,7 +111,8 @@ function isRoomAvailableForStay(array $roomAvailableByDate, string $arrival, str
     return true;
 }
 //räkna antal nätter
-function calculateNights(string $arrival, string $departure): int {
+function calculateNights(string $arrival, string $departure): int
+{
     $arrival = new DateTime($arrival);
     $departure = new DateTime($departure);
     $nights = date_diff($arrival, $departure);
@@ -130,7 +122,49 @@ function calculateNights(string $arrival, string $departure): int {
 //Avslut på kalender funktioner
 
 
-//På
+//funktioner features
 
+function getFeatures(PDO $database): array
+{
+    $statement = $database->query('SELECT * FROM features');
+    $response = $statement->fetchAll(PDO::FETCH_ASSOC);
+    return $response;
+}
+
+function getChosenFeatures(array $features, array $chosenFeatures): array
+{
+
+    $selectedFeatures = [];
+    foreach ($features as $feature) {
+        if (in_array($feature['id'], $chosenFeatures)) {
+            $selectedFeatures[] = $feature;
+        }
+    }
+    return $selectedFeatures;
+}
+
+
+function calculateFeaturePrice(array $selectedFeatures): int
+{
+    $totaleFeaturePrice = 0;
+    foreach ($selectedFeatures as $feature) {
+        $totaleFeaturePrice += $feature['price'];
+    }
+    return $totaleFeaturePrice;
+}
+
+
+function filterFeatures(array $features, string $selectedCategory, string $selectedTier): array
+{
+    $filteredFeature = [];
+    foreach ($features as $feature) {
+        if ($selectedCategory === 'all' || $feature['activity'] === $selectedCategory) {
+            if ($selectedTier === 'all' || $feature['tier'] === $selectedTier) {
+                $filteredFeature[] = $feature;
+            }
+        }
+    }
+    return $filteredFeature;
+}
 
 //Påbörjar funktioner koppling centralbanken
