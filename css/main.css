@@ -391,15 +391,75 @@ input[type="date"]:invalid::-webkit-datetime-edit {
 
 .room {
   display: grid;
-  grid-template-columns: 1fr 1fr;
+  grid-template-columns: 1.2fr 0.8fr;
   background-color: #faf8f4;
-  border: 1px solid #e5dacc;
+  border: 1px solid #e5ddd1;
   overflow: hidden;
+  padding: 0;
+  border-radius: 4px;
+  gap: 0px;
+}
+
+.room div {
+  display: block;
+  gap: 20px;
+  padding: 24px;
 }
 
 .room img {
-  display: block;
+    align-self: center;
+    width: 100%;
+    padding-bottom: 8px;
+    padding-top: 8px;
+    padding-left: 8px;
+    object-fit: cover;
+}
+
+.room h3 {
+  text-align: center;
+  font-family: var(--font-primary);
+  font-size: 32px;
+  font-weight: 400;
+  color: #624b32;
+  text-transform: capitalize;
+  margin: 0 0 12px;
+}
+
+.room p {
+  font-size: 14px;
+  line-height: 1.7;
+  color: #6e6458;
+}
+
+.room .room-status {
+  font-size: calc(18rem/16);
+}
+
+.room .room-statusavailable {
+  color: green;
+}
+
+.room .room-statusunavailable {
+  color: rgb(128, 19, 0);
+}
+
+.room button {
+  background-color: #694923;
+  color: white;
+  border: none;
+  padding: 14px 28px;
   width: 100%;
+  cursor: pointer;
+  transition: background-color 0.2s ease;
+}
+
+.room button:hover {
+  background-color: #503719;
+}
+
+.room button:disabled {
+  background-color: #d5d0c8;
+  cursor: not-allowed;
 }
 
 /*steg features*/
