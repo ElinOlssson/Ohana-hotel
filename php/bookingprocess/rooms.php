@@ -81,9 +81,18 @@
                         <img src="<?= $room['image'] ?>" alt="<?= $room['type'] ?>">
                         <div>
                             <h3><?= htmlspecialchars($room['type']) . " Room" ?></h3>
-                            <p>check-in 15.00 och check-out 11.00</p>
-                            <p>Single room · 1 guest</p>
+                            <p class="single-room">Single room · 1 guest</p>
                             <p><?= htmlspecialchars($room['description']) ?></p>
+                            <div class="checkIn-container">
+                                <div class="checkIn">
+                                    <p>Check-in</p>
+                                    <p class="checkIn-bold">15.00</p>
+                                </div>
+                                <div class="checkIn">
+                                    <p>Check-out</p>
+                                    <p class="checkIn-bold">11.00</p>
+                                </div>
+                            </div>
                             <p class="room-price"><?= $room['price'] . ' coins' . ' /per night' ?></p>
                             <?php $roomTotalPrice = $nights * $room['price']; ?>
                             <p class="room-price"><?= $roomTotalPrice . ' coins for ' . $nights ?>
