@@ -383,6 +383,12 @@ input[type="date"]:invalid::-webkit-datetime-edit {
   gap: 25px;
 }
 
+.booking-process h4 {
+  font-size: calc(32rem / 16);
+  font-weight: 500;
+  font-family: var(--font-primary);
+}
+
 .showAvailableRooms {
   font-size: 12px;
   opacity: 0.6;
@@ -463,10 +469,6 @@ input[type="date"]:invalid::-webkit-datetime-edit {
   flex-direction: column;
   padding: 5px;
 }
-
-
-
-
 
 .room .checkIn-bold {
   font-weight: bold;
