@@ -146,10 +146,13 @@ require_once __DIR__ . '/header.php'
     </div>
 
     <?php if ($step === 'rooms') : ?>
+        <h4 class="stages-header">Choose room</h4>
         <?php require __DIR__ . '/bookingprocess/rooms.php'  ?>
     <?php elseif ($step === 'features') : ?>
+        <h4 class="stages-header">Features</h4>
         <?php require __DIR__ . '/bookingprocess/features.php' ?>
     <?php elseif ($step === 'payment') : ?>
+        <h4 class="stages-header">Payment</h4>
         <?php require __DIR__ . '/bookingprocess/payment.php' ?>
     <?php endif ?>
 
