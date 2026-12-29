@@ -66,7 +66,6 @@
     <section class="booking-process">
 
         <?php if ($validDates) : ?>
-            <h4>Choose room</h4>
             <div class="booking-process-rooms">
                 <?php foreach ($rooms as $room) : ?>
                     <?php if ($selectedRoom !== 'all' && $selectedRoom != $room['id']) :
@@ -77,31 +76,41 @@
                         $roomAvailabilityByDate = getRoomAvailabilityByDate($room['id'], $bookedRoomsByDate);
                         $isRoomAvailable = isRoomAvailableForStay($roomAvailabilityByDate, $arrival, $departure);
                     endif ?>
+                    <h3 class="room-variant_header"><?= htmlspecialchars($room['type']) . " Room" ?></h3>
                     <article class="room">
                         <img src="<?= $room['image'] ?>" alt="<?= $room['type'] ?>">
-                        <div>
-                            <h3><?= htmlspecialchars($room['type']) . " Room" ?></h3>
+                        <div class="room-info">
                             <p class="single-room">Single room · 1 guest</p>
-                            <p><?= htmlspecialchars($room['description']) ?></p>
+                            <p class="description"><?= htmlspecialchars($room['description']) ?></p>
                             <div class="checkIn-container">
                                 <div class="checkIn">
-                                    <p>Check-in</p>
+                                    <p class="checkin-normal">Check-in</p>
                                     <p class="checkIn-bold">15.00</p>
                                 </div>
                                 <div class="checkIn">
-                                    <p>Check-out</p>
+                                    <p class="checkin-normal">Check-out</p>
                                     <p class="checkIn-bold">11.00</p>
                                 </div>
                             </div>
-                            <p class="room-price"><?= $room['price'] . ' coins' . ' /per night' ?></p>
-                            <?php $roomTotalPrice = $nights * $room['price']; ?>
-                            <p class="room-price"><?= $roomTotalPrice . ' coins for ' . $nights ?>
-                                <?= $nights === 1 ? 'night' : 'nights' ?></p>
-                            <p class="room-status<?= $isRoomAvailable ? 'available' : 'unavailable' ?>"><?= $isRoomAvailable ? 'Available' : 'Unavailable' ?></p>
-                            <form action="bookingpage.php" method="post">
-                                <input type="hidden" name="room_id" value="<?= $room['id'] ?>">
-                                <button <?= $isRoomAvailable ? '' : 'disabled' ?>>Select room</button>
-                            </form>
+                            <div class="colorbox">
+                                <div class="price-section">
+                                    <p class="room-price"><?= $room['price'] . ' coins' ?>
+                                        <span>/ night</span>
+                                    </p>
+                                    <?php $roomTotalPrice = $nights * $room['price']; ?>
+                                    <p class="room-price-total"><?= $roomTotalPrice . ' coins ' ?>
+                                        <span><?= '/ ' . $nights ?>
+                                            <?= $nights === 1 ? 'night' : 'nights' ?></span>
+                                    </p>
+                                </div>
+                                <div class="container-available-button">
+                                    <p class="room-status<?= $isRoomAvailable ? 'available' : 'unavailable' ?>"><?= $isRoomAvailable ? 'Available' : 'Unavailable' ?></p>
+                                    <form action="bookingpage.php" method="post">
+                                        <input type="hidden" name="room_id" value="<?= $room['id'] ?>">
+                                        <button <?= $isRoomAvailable ? '' : 'disabled' ?>>Select room</button>
+                                    </form>
+                                </div>
+                            </div>
                         </div>
                     </article>
                 <?php endforeach; ?>

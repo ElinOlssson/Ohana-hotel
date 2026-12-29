@@ -380,13 +380,13 @@ input[type="date"]:invalid::-webkit-datetime-edit {
 .booking-process-rooms {
   display: flex;
   flex-direction: column;
-  gap: 25px;
 }
 
-.booking-process h4 {
+.stages-header {
   font-size: calc(32rem / 16);
   font-weight: 500;
   font-family: var(--font-primary);
+  text-align: center;
 }
 
 .showAvailableRooms {
@@ -397,36 +397,20 @@ input[type="date"]:invalid::-webkit-datetime-edit {
 
 .room {
   display: grid;
-  grid-template-columns: 1.2fr 0.8fr;
-  background-color: #faf8f4;
-  border: 1px solid #e5ddd1;
+  grid-template-columns: 1fr 1fr;
   overflow: hidden;
   padding: 0;
-  border-radius: 4px;
   gap: 0px;
+  margin-bottom: 60px;
 }
 
-.room div {
+.room-info {
   display: flex;
   flex-direction: column;
-  gap: 6px;
-  padding: 20px;
-}
-
-.room img {
-  align-self: center;
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-}
-
-.room h3 {
-  font-family: var(--font-primary);
-  font-size: 32px;
-  font-weight: 400;
-  color: #624b32;
-  text-transform: capitalize;
-  margin: 0;
+  justify-content: center;
+  gap: 5px;
+  padding-left: 40px;
+  padding-right: 20px;
 }
 
 .room p {
@@ -434,6 +418,112 @@ input[type="date"]:invalid::-webkit-datetime-edit {
   line-height: 1.7;
   color: #6e6458;
   font-family: var(--font-secondary);
+}
+
+.room img {
+  align-self: center;
+  width: 100%;
+  object-fit: cover;
+}
+
+.room-variant_header {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  font-family: var(--font-primary);
+  font-size: 32px;
+  font-weight: 400;
+  color: #624b32;
+  text-transform: capitalize;
+  margin: 0 0 18px 0;
+}
+
+.room-variant_header::after,
+.room-variant_header::before {
+  content: "";
+  height: 1px;
+  flex: 1;
+  background-color: #503719;
+  align-items: center;
+}
+
+.room .single-room {
+  font-family: var(--font-primary);
+  font-size: calc(22rem / 16);
+}
+
+.room .description {
+  margin-bottom: 10px;
+}
+
+.room .colorbox {
+  background-color: var(--color-background);
+}
+
+.room .checkIn-container {
+  display: flex;
+  flex-direction: row;
+  justify-content: space-between;
+  gap: 60px;
+  font-family: var(--font-secondary);
+  font-size: calc(14rem / 16);
+  padding-left: 20px;
+  padding-right: 40px;
+  margin-bottom: 5px;
+  border-top: 1px solid #e5ddd1;
+  border-bottom: 1px solid #e5ddd1;
+}
+
+.room .checkIn {
+  display: flex;
+  flex-direction: column;
+  padding: 5px;
+  justify-content: center;
+  align-items: center;
+}
+
+.room .checkin-normal {
+  font-size: calc(18rem / 16);
+}
+
+.room .checkIn-bold {
+  font-weight: bold;
+}
+
+.price-section {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding-left: 20px;
+  padding-right: 20px;
+  margin-bottom: 10px;
+
+
+}
+
+.price-section .room-price {
+  font-size: calc(26rem / 16);
+}
+
+.room-price span {
+  font-size: calc(16rem / 16);
+}
+
+.price-section .room-price-total {
+  font-size: calc(16rem / 16);
+}
+
+.room-price-total span {
+  font-size: calc(16rem / 16);
+}
+
+.container-available-button {
+  display: flex;
+  flex-direction: row;
+  justify-content: space-between;
+  align-items: center;
+  padding-left: 20px;
+  padding-right: 20px;
 }
 
 .room .room-statusavailable {
@@ -448,44 +538,19 @@ input[type="date"]:invalid::-webkit-datetime-edit {
   font-family: var(--font-secondary);
 }
 
-.room .single-room {
-  font-family: var(--font-primary);
-  font-size: calc(22rem / 16);
-}
-.room .checkIn-container {
-  display: flex;
-  flex-direction: row;
-  justify-content: flex-start;
-  gap: 60px;
-  font-family: var(--font-secondary);
-  font-size: calc(14rem / 16);
-  padding: 0;
-  border-top: 1px solid #e5ddd1;
-  border-bottom: 1px solid #e5ddd1;
-}
-
-.room .checkIn {
-  display: flex;
-  flex-direction: column;
-  padding: 5px;
-}
-
-.room .checkIn-bold {
-  font-weight: bold;
-}
-
 .room button {
-  background-color: #694923;
-  color: white;
-  border: none;
+  background-color: white;
+  color: #694923;
+  border: 1px solid #694923;
   padding: 14px 28px;
-  width: 100%;
+  width: auto;
   cursor: pointer;
   transition: background-color 0.2s ease;
 }
 
 .room button:hover {
   background-color: #503719;
+  color: white;
 }
 
 .room button:disabled {
