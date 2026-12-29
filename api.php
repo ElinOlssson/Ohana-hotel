@@ -19,5 +19,3 @@ $response = $client->request('POST', 'https://www.yrgopelago.se/centralbank/isla
 ]);
 
 $data = $response->getBody()->getContents();
-
-echo $data;
