@@ -94,12 +94,12 @@
                             </div>
                             <div class="colorbox">
                                 <div class="price-section">
-                                    <p class="room-price"><?= $room['price'] . ' coins' ?>
-                                        <span>/ night</span>
+                                    <p class="room-price"><?= $room['price'] . ' coins' ?></br>
+                                        <span>per night</span>
                                     </p>
                                     <?php $roomTotalPrice = $nights * $room['price']; ?>
-                                    <p class="room-price-total"><?= $roomTotalPrice . ' coins ' ?>
-                                        <span><?= '/ ' . $nights ?>
+                                    <p class="room-price-total"><?= $roomTotalPrice . ' coins ' ?> </br>
+                                        <span><?= $nights ?>
                                             <?= $nights === 1 ? 'night' : 'nights' ?></span>
                                     </p>
                                 </div>
