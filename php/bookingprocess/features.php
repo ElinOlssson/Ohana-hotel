@@ -3,8 +3,6 @@
 
 ?>
 
-<h4 class="choose-feature">Choose features</h4>
-
 <section class="container-summary-features" id="features">
     <section class="container-selector-and-features">
         <form action="#features" method="get">
